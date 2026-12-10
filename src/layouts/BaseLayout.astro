@@ -41,5 +41,6 @@ const canonicalUrl = new URL(canonical, Astro.site ?? Astro.url.origin);
     <slot />
     <ThemeSwitcher />
     <script is:inline src="/theme-toggle.js"></script>
+    <script is:inline src="/site-events.js"></script>
   </body>
 </html>

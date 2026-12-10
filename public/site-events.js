@@ -1,0 +1,45 @@
+(() => {
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+
+  const pageNames = { '/': 'home', '/privacy-policy/': 'privacy', '/terms/': 'terms' };
+  const knownSources = ['youtube', 'tiktok', 'instagram', 'facebook', 'linkedin', 'google', 'newsletter', 'test'];
+  const tagged = new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
+  let source = 'direct_or_unknown';
+  if (knownSources.includes(tagged)) {
+    source = tagged;
+  } else if (document.referrer) {
+    const referrer = new URL(document.referrer);
+    const host = referrer.hostname;
+    const matches = (domain) => host === domain || host.endsWith('.' + domain);
+    const domains = {
+      youtube: ['youtube.com', 'youtu.be'],
+      tiktok: ['tiktok.com'],
+      instagram: ['instagram.com'],
+      facebook: ['facebook.com', 'fb.com'],
+      linkedin: ['linkedin.com'],
+      google: ['google.com', 'google.com.gh'],
+    };
+    source = referrer.origin === location.origin ? 'internal' :
+      Object.keys(domains).find((key) => domains[key].some(matches)) || 'other';
+  }
+
+  function send(name, placement) {
+    const body = JSON.stringify({ name, placement, source });
+    if (!navigator.sendBeacon?.('/api/site-event', body)) {
+      fetch('/api/site-event', { method: 'POST', body, keepalive: true }).catch(() => {});
+    }
+  }
+
+  const page = pageNames[location.pathname];
+  if (page) send('page_view', page);
+
+  function trackLink(event) {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest('a[data-site-event]');
+    if (link) send(link.dataset.siteEvent, link.dataset.sitePlacement);
+  }
+  document.addEventListener('click', trackLink);
+  document.addEventListener('auxclick', (event) => {
+    if (event.button === 1) trackLink(event);
+  });
+})();

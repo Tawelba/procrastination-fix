@@ -49,7 +49,13 @@ assert.equal((await readFile(path.join(root, 'pdf-guide.pdf'))).subarray(0, 5).t
 assert.match(await readFile(path.join(root, '_headers'), 'utf8'), /script-src 'self'/);
 const homepage = await readFile(path.join(root, 'index.html'), 'utf8');
 const referralLinks = [...homepage.matchAll(/<a\b[^>]*href="https:\/\/get\.todoist\.io\/4ho427mf6tge-H"[^>]*>/g)];
-assert.equal(referralLinks.length, 2, 'Both Todoist buttons must use the verified account-issued referral link');
-for (const [link] of referralLinks) assert.match(link, /rel="[^"]*sponsored/, 'Referral link must declare sponsored');
+assert.equal(referralLinks.length, 3, 'All three Todoist links must use the verified account-issued referral link');
+for (const [link] of referralLinks) {
+  assert.match(link, /rel="[^"]*sponsored/, 'Referral link must declare sponsored');
+  assert.match(link, /data-site-event="todoist_click"/, 'Referral link must be tracked');
+}
+const trackedPdfLinks = [...homepage.matchAll(/<a\b[^>]*href="\/pdf-guide\.pdf"[^>]*data-site-event="pdf_click"[^>]*>/g)];
+assert.equal(trackedPdfLinks.length, 3, 'The header, bento and lower PDF links must be tracked');
+for (const [link] of trackedPdfLinks) assert.match(link, /\bdownload(?:[\s=>])/, 'PDF link must support direct download');
 assert.doesNotMatch(homepage, /csgt3ohsx0hb/, 'Do not restore the old affiliate-program landing-page link');
 console.log(`Passed: ${htmlFiles.length} HTML pages, ${checked} local links/assets, PDF signature, sitemap, robots, CSP-compatible scripts and 404 indexing.`);

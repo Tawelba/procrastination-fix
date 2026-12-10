@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "procrastination-fix",
+  "main": "./worker/site-events.mjs",
   "compatibility_date": "2026-07-23",
   "workers_dev": false,
   "observability": {
@@ -13,8 +14,16 @@
     }
   ],
   "assets": {
+    "binding": "ASSETS",
     "directory": "./dist",
+    "run_worker_first": ["/api/site-event", "/pdf-guide.pdf"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
-  }
+  },
+  "analytics_engine_datasets": [
+    {
+      "binding": "SITE_EVENTS",
+      "dataset": "procrastination_fix_events"
+    }
+  ]
 }

@@ -1,0 +1,37 @@
+---
+import { todoistReferralUrl } from '../config/affiliate';
+
+const examples = [
+  { task: 'Outline the report', priority: 'p1' },
+  { task: 'Reply to the client', priority: 'p2' },
+  { task: 'Review the work schedule', priority: 'p3' },
+];
+---
+
+<section class="surface-soft py-16 lg:py-24" id="todoist-walkthrough" aria-labelledby="todoist-walkthrough-title">
+  <div class="container-shell grid items-start gap-8 lg:grid-cols-2 lg:gap-14">
+    <div>
+      <h2 class="section-title" id="todoist-walkthrough-title">Set up your top three in Todoist</h2>
+      <p class="section-copy mt-3">Start with three tasks for today. Give the one you want to tackle first the highest priority.</p>
+      <ol class="text-muted mt-6 list-decimal space-y-4 pl-6 leading-7">
+        <li>Open Todoist on the web and select <strong class="text-ink">Add task</strong>.</li>
+        <li>Enter one example per task. Type <code>today</code> for the date and <code>p1</code>, <code>p2</code>, or <code>p3</code> for priority. Check that Todoist recognises both before you save.</li>
+        <li>Open <strong class="text-ink">Today</strong> to find the tasks. Start a 25-minute timer and work on the first one.</li>
+      </ol>
+      <a class="action-button focus-ring mt-7" href={todoistReferralUrl} data-site-event="todoist_click" data-site-placement="walkthrough" target="_blank" rel="sponsored noopener noreferrer" aria-describedby="todoist-walkthrough-disclosure">Open Todoist</a>
+      <p class="text-muted mt-3 max-w-sm text-xs leading-5" id="todoist-walkthrough-disclosure">Affiliate link. We may earn a commission on a qualifying purchase at no additional cost to you.</p>
+    </div>
+
+    <div class="surface border-ui rounded-3xl border p-6 sm:p-8">
+      <h3 class="text-xl font-extrabold tracking-tight">What to type</h3>
+      <ul class="mt-3">
+        {examples.map(({ task, priority }) => (
+          <li class="border-ui border-b py-4 last:border-b-0">
+            <code class="text-ink text-sm leading-7 sm:text-base">{task} today {priority}</code>
+          </li>
+        ))}
+      </ul>
+      <p class="text-muted mt-2 text-sm leading-6">Replace these examples with your own. The priority codes work in Todoist’s English task entry.</p>
+    </div>
+  </div>
+</section>

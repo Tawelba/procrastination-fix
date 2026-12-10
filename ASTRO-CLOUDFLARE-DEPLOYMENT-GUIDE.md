@@ -210,6 +210,25 @@ Expected Astro routes:
 
 The Wrangler dry run should report that it read assets from the project's `dist` directory and then exit without deploying.
 
+### Site analytics
+
+The Worker writes to the `procrastination_fix_events` Analytics Engine dataset on the production domain. Local or hosted previews exercise the links and endpoint without writing production records. The dataset stores an event name, placement label and broad source. It uses no analytics cookies or visitor identifiers.
+
+Use Cloudflare's [Analytics Engine SQL API](https://developers.cloudflare.com/analytics/analytics-engine/sql-api/) with an account token that has Analytics Read access. Keep the token outside the repository. This query groups the last 30 days and excludes browser traffic tagged with `utm_source=test`.
+
+```sql
+SELECT blob1 AS event, blob2 AS placement, blob3 AS source,
+       SUM(_sample_interval) AS event_count
+FROM procrastination_fix_events
+WHERE timestamp >= NOW() - INTERVAL '30' DAY AND blob3 != 'test'
+GROUP BY event, placement, source
+ORDER BY event, placement, source
+```
+
+`page_view` counts measured page loads, including return visits and reloads. `pdf_click` and `todoist_click` count clicks on labeled site links. `pdf_served` counts full PDF responses and can include direct requests and bots. It measures a response served, not a completed save. Exclude test PDF requests when interpreting small counts. A click in a saved PDF goes straight to Todoist and appears only in PartnerStack. Use PartnerStack to measure attributed signups, paid upgrades and commissions.
+
+Use the homepage with a source tag and the walkthrough anchor, for example `/?utm_source=youtube#todoist-walkthrough`. Recognized tags include `youtube`, `tiktok`, `instagram`, `facebook`, `linkedin`, `google` and `newsletter`. Unknown values are not stored.
+
 ## Troubleshooting
 
 ### The old page is still served
