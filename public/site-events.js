@@ -32,6 +32,8 @@
 
   const page = pageNames[location.pathname];
   if (page) send('page_view', page);
+  document.addEventListener('focus-session-start', () => send('focus_start', 'hero'));
+  document.addEventListener('focus-session-complete', () => send('focus_complete', 'hero'));
 
   function trackLink(event) {
     if (!(event.target instanceof Element)) return;

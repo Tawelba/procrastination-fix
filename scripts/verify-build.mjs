@@ -18,6 +18,7 @@ for (const file of htmlFiles) {
   const html = await readFile(file, 'utf8');
   assert.match(html, /id="main-content"/, `${file}: missing skip-link target`);
   assert.doesNotMatch(html, /<script\b[^>]*>(?!\s*<\/script>)[\s\S]*?<\/script>/i, `${file}: inline script blocked by CSP`);
+  assert.doesNotMatch(html, /<style\b/i, `${file}: inline stylesheet blocked by CSP`);
   const route = path.relative(root, file).replaceAll(path.sep, '/').replace(/index\.html$/, '');
   for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
     const value = match[1];

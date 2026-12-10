@@ -5,6 +5,8 @@ const placements = new Map([
   ['page_view', new Set(['home', 'privacy', 'terms'])],
   ['pdf_click', new Set(['header', 'bento', 'footer_cta'])],
   ['todoist_click', new Set(['bento', 'walkthrough', 'footer_cta'])],
+  ['focus_start', new Set(['hero'])],
+  ['focus_complete', new Set(['hero'])],
 ]);
 
 function record(env, url, event, placement, source) {

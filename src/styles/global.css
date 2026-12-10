@@ -72,6 +72,42 @@ a, button { transition: color .2s, background-color .2s, border-color .2s, trans
 .action-button:hover { background: #9a3412; transform: translateY(-2px); box-shadow: 0 14px 34px rgba(67, 20, 7, .35); }
 .focus-ring:focus-visible { outline: 3px solid #fb923c; outline-offset: 3px; }
 
+.focus-input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  padding: 8px 12px;
+}
+.focus-input::placeholder { color: var(--muted); }
+
+.focus-duration {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: .875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.focus-duration input { accent-color: var(--link); }
+.focus-duration:has(:checked) { background: var(--surface-soft); border-color: var(--link); }
+.focus-duration:has(:focus-visible) { outline: 3px solid #fb923c; outline-offset: 3px; }
+
+.focus-link {
+  min-height: 44px;
+  padding-block: 10px;
+  color: var(--link);
+  font-size: .875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .theme-toggle {
   position: fixed;
   right: 20px;

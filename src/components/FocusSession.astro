@@ -1,0 +1,85 @@
+<section class="mx-auto w-full max-w-lg scroll-mt-20 rounded-3xl border border-white/20 bg-white/10 p-2 shadow-2xl sm:p-3 lg:mx-0" id="focus-session" aria-labelledby="focus-session-title" tabindex="-1">
+  <div class="surface text-ink rounded-2xl p-5 sm:p-7">
+    <header class="border-ui border-b pb-4">
+      <h2 class="text-2xl font-extrabold tracking-tight" id="focus-session-title">Work on one thing</h2>
+      <p class="text-muted mt-1 text-sm leading-6">Pick a first action small enough to start now.</p>
+    </header>
+
+    <noscript>
+      <p class="text-muted mt-4 text-sm">Use a five-minute timer on your device, or follow the <a class="focus-ring text-link underline" href="#how-it-works">three-step system</a>.</p>
+    </noscript>
+
+    <form class="mt-4 space-y-4" data-focus-plan hidden>
+      <div class="surface-soft rounded-xl p-3 text-sm" data-saved-step hidden>
+        <p class="text-muted font-semibold">Your saved next step</p>
+        <p class="mt-1 wrap-anywhere" data-saved-copy></p>
+        <div class="mt-1 flex flex-wrap gap-x-4">
+          <button type="button" class="focus-link focus-ring" data-use-step>Use this step</button>
+          <button type="button" class="focus-link focus-ring" data-forget-step>Remove saved step</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold" for="focus-task">What are you putting off?</label>
+        <input class="focus-input focus-ring mt-1.5" id="focus-task" placeholder="e.g. Write the client report" maxlength="160" autocomplete="off" required />
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold" for="focus-action">What can you do in the first two minutes?</label>
+        <input class="focus-input focus-ring mt-1.5" id="focus-action" placeholder="e.g. Write three headings" maxlength="160" autocomplete="off" required />
+        <details class="text-muted mt-1 text-sm">
+          <summary class="focus-ring cursor-pointer py-1.5 font-semibold">See examples</summary>
+          <ul class="mt-1 list-disc space-y-1 pl-5 leading-6">
+            <li>Write a report → Note three headings.</li>
+            <li>Prepare for an exam → Open one past question.</li>
+            <li>Reply to a client → Draft the first sentence.</li>
+          </ul>
+        </details>
+      </div>
+
+      <fieldset>
+        <legend class="text-sm font-bold">Choose a session length</legend>
+        <div class="mt-2 grid grid-cols-2 gap-2">
+          <label class="focus-duration"><input type="radio" name="focus-duration" value="5" checked /> <span>5 minutes</span></label>
+          <label class="focus-duration"><input type="radio" name="focus-duration" value="25" /> <span>25 minutes</span></label>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="action-button focus-ring w-full">Start timer</button>
+      <p class="text-muted text-xs leading-5">Your task stays on this device. Keep this page open while you work.</p>
+    </form>
+
+    <div class="mt-4" data-focus-running hidden>
+      <p class="text-muted text-sm font-semibold wrap-anywhere" data-current-task></p>
+      <p class="mt-1 text-xl font-extrabold wrap-anywhere" data-current-action></p>
+      <div class="surface-soft mt-5 rounded-2xl px-4 py-5 text-center">
+        <p class="text-muted text-sm font-semibold" data-timer-label>Time left</p>
+        <time class="mt-1 block text-6xl font-black tracking-tight tabular-nums" role="timer" datetime="PT5M" data-focus-clock>05:00</time>
+      </div>
+      <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <button class="focus-link focus-ring" type="button" data-pause-focus>Pause timer</button>
+        <button class="action-button focus-ring" type="button" data-finish-focus>I finished</button>
+        <button class="focus-link focus-ring" type="button" data-end-focus>End session</button>
+      </div>
+    </div>
+
+    <form class="mt-4 space-y-4" data-focus-review hidden>
+      <h3 class="text-xl font-extrabold" data-session-result></h3>
+      <div>
+        <label class="block text-sm font-bold" for="focus-next">What will you do next?</label>
+        <input class="focus-input focus-ring mt-1.5" id="focus-next" placeholder="e.g. Write the introduction" maxlength="160" autocomplete="off" />
+      </div>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <button type="submit" class="action-button focus-ring">Save on this device</button>
+        <button class="focus-link focus-ring" type="button" data-copy-step>Copy next step</button>
+      </div>
+      <a class="focus-link focus-ring block w-fit" href="#todoist-walkthrough">Plan the rest in Todoist</a>
+      <button class="focus-link focus-ring" type="button" data-reset-focus>Start another session</button>
+    </form>
+
+    <p class="sr-only" role="status" data-focus-result-announcement></p>
+    <p class="text-muted mt-3 text-sm leading-6 empty:mt-0" role="status" data-focus-status></p>
+  </div>
+</section>
+
+<script is:inline src="/focus-session.js"></script>
