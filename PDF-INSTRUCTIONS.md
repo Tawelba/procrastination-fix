@@ -1,4 +1,8 @@
-# How to Get Your PDF Guide
+# Maintain the PDF guide
+
+The site serves `public/pdf-guide.pdf`. Keep it identical to the root `pdf-guide.pdf`. The approved guide keeps the original PDF layout and uses the Todoist referral URL in `src/config/affiliate.ts`. Update the matching Markdown and HTML references if the copy changes.
+
+The HTML print instructions below can produce a new draft, but browser printing may change pagination. Compare any new export to the approved PDF before using it on the site.
 
 ## Option 1: Quick & Easy (Online Converter)
 

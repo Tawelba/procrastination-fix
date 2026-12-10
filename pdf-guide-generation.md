@@ -7,6 +7,8 @@ keywords: "procrastination, productivity, time management, Focusmate"
 
 # Free Procrastination PDF Guide
 
+> Historical draft. See `PDF-INSTRUCTIONS.md` for the current guide and its source references.
+
 **7-Day Challenge: Crush Procrastination and Finish Your Goals**
 
 ---

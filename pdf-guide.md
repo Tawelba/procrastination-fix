@@ -94,7 +94,7 @@ Tell someone what you're working on.
 **Daily Task:**
 - Share your #1 task with a friend, colleague, or partner
 - Say, "I'm going to work on [task] for 25 minutes starting now"
-- If possible, work while in a video call (Focusmate, Focusmate Study Hall, etc.)
+- Work alongside a friend or colleague on a video call.
 - Check in with them when you're done
 
 **Why It Works:**
@@ -174,8 +174,6 @@ Turn your daily wins into a weekly system.
 
 Print this page or save it on your phone. Each day, do one task and check it off.
 
-**Your email:** ___________
-
 **Day 1:** ___________
 **Day 2:** ___________
 **Day 3:** ___________
@@ -188,9 +186,11 @@ Print this page or save it on your phone. Each day, do one task and check it off
 
 ## Want More?
 
-Join Focusmate's virtual coworking sessions at https://www.focusmate.com
+Plan your top three tasks with Todoist. [Explore Todoist](https://get.todoist.io/4ho427mf6tge-H).
 
-Focusmate pairs you with focus partners who help you stay accountable and get more done.
+Affiliate link: we may earn a commission if you make a qualifying purchase, at no additional cost to you.
+
+Pick three priorities for tomorrow and put the first one in Todoist or write it in your notebook.
 
 ---
 
