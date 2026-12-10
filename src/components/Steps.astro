@@ -1,47 +1,47 @@
 ---
 import { todoistReferralUrl } from '../config/affiliate';
-const steps = [
-  {
-    title: 'Pick Your Top 3',
-    copy: 'Before each day, pick only three tasks that truly matter. Everything else can wait.',
-    link: {
-      href: todoistReferralUrl,
-      label: 'Plan your top 3 with Todoist'
-    }
-  },
-  {
-    title: 'Set Timer + Focus Session',
-    copy: 'Work for 25-minute chunks. Silence distractions, start the timer, and stay with one task until the session ends.'
-  },
-  {
-    title: 'Review & Adjust',
-    copy: 'At the end of the day, review what you finished. Adjust your plan for tomorrow.'
-  }
-];
 ---
-<section class="surface-soft py-20" id="how-it-works">
+
+<section class="surface-soft py-16 lg:py-24" id="how-it-works" aria-labelledby="how-it-works-title">
   <div class="container-shell">
-    <div class="mx-auto max-w-2xl text-center"><h2 class="section-title">A Simple System That Actually Works</h2><p class="section-copy mt-3">Reduce the task, enter a focused session, and make the next day easier.</p></div>
-    <div class="mt-10 grid gap-5 md:grid-cols-3">
-      {steps.map((step, index) => (
-        <article class="border-ui surface shadow-card rounded-2xl border p-7 hover:-translate-y-1 hover:shadow-xl">
-          <span class="grid h-10 w-10 place-items-center rounded-full bg-action-600 font-extrabold text-white">{index + 1}</span>
-          <h3 class="mt-5 text-xl font-extrabold tracking-tight">{step.title}</h3>
-          <p class="text-muted mt-3 leading-7">{step.copy}</p>
-          {step.link && (
-            <a
-              class="focus-ring text-link mt-5 inline-flex font-bold underline underline-offset-4"
-              href={step.link.href}
-              target="_blank"
-              rel="sponsored noopener noreferrer"
-            >
-              {step.link.label} <span aria-hidden="true">→</span>
-            </a>
-          )}
-        </article>
-      ))}
+    <div class="max-w-2xl">
+      <h2 class="section-title" id="how-it-works-title">A Simple System That Actually Works</h2>
+      <p class="section-copy mt-3">Reduce the task, enter a focused session, and make the next day easier.</p>
     </div>
-    <p class="text-muted mx-auto mt-5 max-w-2xl text-center text-sm leading-6">A notebook works too. For example: outline the report, reply to the client, and review tomorrow’s schedule.</p>
-    <p class="text-muted mx-auto mt-3 max-w-2xl text-center text-sm leading-6">The Todoist link is an affiliate link. We may earn a commission if you make a qualifying purchase, at no additional cost to you.</p>
+
+    <div class="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)]">
+      <article class="bento-card rounded-3xl border p-6 sm:p-8 lg:col-start-1 lg:row-start-1">
+        <h3 class="text-xl font-extrabold tracking-tight"><span aria-hidden="true">1. </span>Pick Your Top 3</h3>
+        <p class="text-muted mt-3 leading-7">Before each day, pick only three tasks that truly matter. Everything else can wait.</p>
+        <p class="text-muted mt-3 text-sm leading-6">A notebook works too. For example: outline the report, reply to the client, and review tomorrow’s schedule.</p>
+        <a class="focus-ring text-link mt-4 inline-flex min-h-10 items-center gap-2 font-bold underline underline-offset-4" href={todoistReferralUrl} target="_blank" rel="sponsored noopener noreferrer" aria-describedby="todoist-step-disclosure">
+          Plan your top 3 with Todoist <span aria-hidden="true">→</span>
+        </a>
+        <p class="text-muted mt-1 text-xs leading-5" id="todoist-step-disclosure">The Todoist link is an affiliate link. We may earn a commission if you make a qualifying purchase, at no additional cost to you.</p>
+      </article>
+
+      <article class="bento-card flex flex-col rounded-3xl border p-6 sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:justify-between">
+        <div>
+          <h3 class="text-xl font-extrabold tracking-tight"><span aria-hidden="true">2. </span>Set Timer + Focus Session</h3>
+          <p class="text-muted mt-3 max-w-sm leading-7">Work for 25-minute chunks. Silence distractions, start the timer, and stay with one task until the session ends.</p>
+        </div>
+        <div class="mt-8 border-t border-inherit pt-5 sm:mt-12 sm:pt-7">
+          <p class="text-[clamp(4rem,10vw,8rem)] leading-none font-black tracking-[-.075em] tabular-nums" aria-hidden="true">25<span class="ml-2 text-xl font-bold tracking-tight sm:text-2xl">minutes</span></p>
+        </div>
+      </article>
+
+      <article class="bento-card rounded-3xl border p-6 sm:p-8 lg:col-start-1 lg:row-start-2">
+        <h3 class="text-xl font-extrabold tracking-tight"><span aria-hidden="true">3. </span>Review &amp; Adjust</h3>
+        <p class="text-muted mt-3 leading-7">At the end of the day, review what you finished. Adjust your plan for tomorrow.</p>
+      </article>
+
+      <article class="bento-card grid items-center gap-5 rounded-3xl border p-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:p-8 lg:col-span-2">
+        <div>
+          <h3 class="text-xl font-extrabold tracking-tight">Try the free 7-day guide</h3>
+          <p class="text-muted mt-2 leading-7">One practical exercise per day, plus a checklist. No email required.</p>
+        </div>
+        <a class="action-button focus-ring justify-self-start text-center" href="/pdf-guide.pdf" download>Download the free PDF</a>
+      </article>
+    </div>
   </div>
 </section>

@@ -54,6 +54,13 @@ a, button { transition: color .2s, background-color .2s, border-color .2s, trans
 .text-muted { color: var(--muted); }
 .text-subtle { color: var(--subtle); }
 .border-ui { border-color: var(--border); }
+.bento-card {
+  --muted: #465467;
+  --link: #9a3412;
+  background-color: #e8edf5;
+  border-color: #c5cfdd;
+  color: #1f2937;
+}
 .hero-bg { background: var(--hero); }
 .cta-bg { background: var(--cta); }
 .footer-bg { background: var(--footer); }
