@@ -2,6 +2,8 @@
 
 Branch: `maintenance/audit-2026-12-10`, based on GitHub main `a9feea9`. Production has not been changed. The preserved source backup remains in ignored `.local-audit/source-before-fixes-2026-12-10/`.
 
+Follow-up on 10 December: authenticated PartnerStack verification confirmed that the original referral link belongs to the account but targets the affiliate programme page. Activated the programme-recommended customer-homepage link `https://get.todoist.io/4ho427mf6tge-H`, confirmed its customer destination in a browser, and observed its click counter increase after the test visit. Both site links now share this URL through `src/config/affiliate.ts`, with visible affiliate disclosures and `sponsored` link attributes. Privacy/terms copy is aligned. This supersedes the temporary non-affiliate homepage change described below. Commission conversion/payment has not been tested; no purchase, signup, push or deployment was performed. Account-specific commercial details are retained only in the ignored local verification receipt.
+
 ## Dependencies
 
 Updated installed Astro 7.1.3 → 7.4.14, MDX 7.0.2 → 7.0.8, Tailwind and its Vite plugin 4.3.2 → 4.3.5, Astro check 0.9.9 → 0.9.12, Wrangler 4.110.0 → 4.172.1, and transitive dependencies including Vite 8.4.2. TypeScript remains 6.0.3; no unrelated major migration was attempted. Removed stale fast-uri/sharp overrides; patched transitive versions are resolved in the lockfile. Raised manifest minimums to the selected patched direct versions. Added locally served variable Inter 5.3.1. Node is pinned to 24.18.0, matching the validation environment and satisfying Astro's >=22.23.4 requirement.
@@ -11,7 +13,7 @@ Final npm audit: **0 critical, 0 high, 5 moderate**, down from the initial 1 cri
 ## Visitor-facing changes
 
 - Both guide buttons download the existing PDF directly; no email or Google Form step. Footer contact uses the email already published in the privacy policy.
-- Todoist buttons now lead to its public homepage. The previous referral URL resolved to an affiliate-program page. **These replacements do not earn affiliate credit.** Supply a verified customer referral URL if attribution is required before deployment. Nearby disclosure and legal copy were aligned with the current direct links.
+- Todoist buttons use the authenticated, account-issued customer-homepage referral link. The previous referral URL resolved to an affiliate-program page. Nearby affiliate disclosures, sponsored attributes and legal copy identify the referral relationship.
 - The focus card is explicitly an example with a suggested 25-minute session. It tells visitors to use their own timer and invite a friend; no connected partner or working onsite timer is implied.
 - Mobile/tablet navigation stays visible. Additional hero spacing prevents crowding below the header. A keyboard skip link reaches main content.
 - Theme-aware links and status labels replace the low-contrast colors. The light hero gradient is darker for text legibility. Inter is bundled rather than relying on installation on the visitor's device.
@@ -32,6 +34,6 @@ Validation completed:
 
 ## Outstanding items before production
 
-Review the changed PDF/contact journeys and non-affiliate Todoist destination. Confirm Cloudflare uses Node 24.18.0. Existing historical Google Form responses, deletion/retention practices and marketing consent records still require owner verification; the code changes cannot establish those operational facts. No form was submitted or account setting changed. This was a focused regression review, not a full WCAG certification, penetration test, or Core Web Vitals measurement. A real timer and HTML guide remain optional enhancements, not included fixes.
+Review the changed PDF/contact journeys and verified Todoist referral destination. Confirm Cloudflare uses Node 24.18.0. Existing historical Google Form responses, deletion/retention practices and marketing consent records still require owner verification; the code changes cannot establish those operational facts. No customer signup or purchase was performed. The only partner-account change was activation of the programme-recommended customer-homepage referral link. This was a focused regression review, not a full WCAG certification, penetration test, or Core Web Vitals measurement. A real timer and HTML guide remain optional enhancements, not included fixes.
 
 Preview: http://127.0.0.1:4321/ while the local preview process is running. Deployment requires the owner's review and approval.

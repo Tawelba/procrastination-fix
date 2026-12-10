@@ -1,10 +1,11 @@
 ---
+import { todoistReferralUrl } from '../config/affiliate';
 const steps = [
   {
     title: 'Pick Your Top 3',
     copy: 'Before each day, pick only three tasks that truly matter. Everything else can wait.',
     link: {
-      href: 'https://www.todoist.com/',
+      href: todoistReferralUrl,
       label: 'Plan your top 3 with Todoist'
     }
   },
@@ -32,7 +33,7 @@ const steps = [
               class="focus-ring text-link mt-5 inline-flex font-bold underline underline-offset-4"
               href={step.link.href}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="sponsored noopener noreferrer"
             >
               {step.link.label} <span aria-hidden="true">→</span>
             </a>
@@ -41,5 +42,6 @@ const steps = [
       ))}
     </div>
     <p class="text-muted mx-auto mt-5 max-w-2xl text-center text-sm leading-6">A notebook works too. For example: outline the report, reply to the client, and review tomorrow’s schedule.</p>
+    <p class="text-muted mx-auto mt-3 max-w-2xl text-center text-sm leading-6">The Todoist link is an affiliate link. We may earn a commission if you make a qualifying purchase, at no additional cost to you.</p>
   </div>
 </section>
