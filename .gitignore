@@ -8,6 +8,7 @@ dist/
 .env.*
 !.env.example
 .wrangler/
+.local-audit/
 *.pem
 *.key
 *.p12

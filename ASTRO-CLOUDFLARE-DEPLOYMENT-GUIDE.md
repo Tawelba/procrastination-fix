@@ -196,9 +196,8 @@ Then fix the Astro branch, create another preview version, test it, and redeploy
 Run:
 
 ```bash
-npm install
-npm run check
-npm run build
+npm ci
+npm run verify
 npx wrangler deploy --dry-run
 ```
 
@@ -235,7 +234,7 @@ Confirm `package.json` and `package-lock.json` were committed and that dependenc
 
 ### Wrong Node version
 
-Keep `.node-version` committed. It requests Node `22.16.0`, which satisfies the installed Astro version.
+Keep `.node-version` committed. It requests Node `24.18.0`, the runtime used for the December 2026 maintenance checks. The patched Astro release requires Node `22.23.4` or newer. Confirm the Cloudflare build uses the pinned supported runtime before deployment.
 
 ### Legal routes return 404
 

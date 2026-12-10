@@ -1,4 +1,6 @@
-# Deployment Guide: Procrastination Fix Landing Page
+# Historical deployment guide — do not use for the current site
+
+This document describes the old root-HTML site and is retained only as a historical reference. For the current Astro application, use [the Astro and Cloudflare deployment guide](ASTRO-CLOUDFLARE-DEPLOYMENT-GUIDE.md). Build with `npm run build` and publish only `dist/` through the checked-in Wrangler configuration. Do not upload the repository root or follow the legacy instructions below.
 
 ## Overview
 

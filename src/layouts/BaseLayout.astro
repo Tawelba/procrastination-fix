@@ -1,14 +1,16 @@
 ---
 import '../styles/global.css';
+import '@fontsource-variable/inter';
 import ThemeSwitcher from '../components/ThemeSwitcher.astro';
 
 interface Props {
   title: string;
   description: string;
   canonical?: string;
+  robots?: string;
 }
 
-const { title, description, canonical = Astro.url.pathname } = Astro.props;
+const { title, description, canonical = Astro.url.pathname, robots = 'index, follow' } = Astro.props;
 const canonicalUrl = new URL(canonical, Astro.site ?? Astro.url.origin);
 ---
 
@@ -19,7 +21,8 @@ const canonicalUrl = new URL(canonical, Astro.site ?? Astro.url.origin);
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={robots} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalUrl} />
     <title>{title}</title>
     <meta property="og:type" content="website" />
@@ -34,6 +37,7 @@ const canonicalUrl = new URL(canonical, Astro.site ?? Astro.url.origin);
     <script is:inline src="/theme-init.js"></script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <slot />
     <ThemeSwitcher />
     <script is:inline src="/theme-toggle.js"></script>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://procrastination-fix.com/sitemap.xml
