@@ -43,12 +43,19 @@ for (const file of htmlFiles) {
 }
 assert.match(await readFile(path.join(root, '404.html'), 'utf8'), /name="robots" content="noindex, follow"/);
 const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
-assert.equal((sitemap.match(/<loc>/g) || []).length, 3);
+assert.equal((sitemap.match(/<loc>/g) || []).length, 4);
+assert.ok(sitemap.includes('<loc>https://procrastination-fix.com/7-day-procrastination-guide/</loc>'));
 assert.ok(!sitemap.includes('404'));
 assert.match(await readFile(path.join(root, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/procrastination-fix\.com\/sitemap\.xml/);
 assert.equal((await readFile(path.join(root, 'pdf-guide.pdf'))).subarray(0, 5).toString(), '%PDF-');
 assert.match(await readFile(path.join(root, '_headers'), 'utf8'), /script-src 'self'/);
 const homepage = await readFile(path.join(root, 'index.html'), 'utf8');
+assert.match(homepage, /href="\/7-day-procrastination-guide\/"/);
+const guide = await readFile(path.join(root, '7-day-procrastination-guide', 'index.html'), 'utf8');
+assert.match(guide, /<link rel="canonical" href="https:\/\/procrastination-fix\.com\/7-day-procrastination-guide\/"/);
+assert.equal((guide.match(/<h2\b[^>]*>Day [1-7]:/g) || []).length, 7, 'The guide must render all seven lessons in HTML');
+assert.match(guide, /href="\/#focus-session"/);
+assert.match(guide, /href="\/pdf-guide\.pdf"[^>]*data-site-placement="guide"[^>]*\bdownload\b/);
 const referralLinks = [...homepage.matchAll(/<a\b[^>]*href="https:\/\/get\.todoist\.io\/4ho427mf6tge-H"[^>]*>/g)];
 assert.equal(referralLinks.length, 3, 'All three Todoist links must use the verified account-issued referral link');
 for (const [link] of referralLinks) {

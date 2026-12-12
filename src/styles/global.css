@@ -141,6 +141,27 @@ a, button { transition: color .2s, background-color .2s, border-color .2s, trans
 .legal-card ul { padding-left: 22px; }
 .legal-card a { color: var(--link); }
 
+.guide-column { max-width: 46rem; }
+.guide-lessons { color: var(--muted); font-size: 1.0625rem; line-height: 1.75; }
+.guide-lessons h2 {
+  scroll-margin-top: 4rem;
+  margin: 2rem 0 .75rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  color: var(--ink);
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.guide-lessons strong { color: var(--ink); }
+.guide-lessons p { margin-block: .75rem; }
+.guide-lessons ol { list-style: decimal; }
+.guide-lessons ul { list-style: disc; }
+.guide-lessons :is(ol, ul) { padding-left: 1.5rem; }
+.guide-lessons li + li { margin-top: .375rem; }
+.guide-lessons a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+
 @media (max-width: 720px) {
   .container-shell { width: min(100% - 32px, 1120px); }
   .theme-toggle { right: 12px; top: 11px; min-height: 36px; padding: 6px 9px; }

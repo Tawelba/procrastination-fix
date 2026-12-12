@@ -1,7 +1,7 @@
 (() => {
   if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
 
-  const pageNames = { '/': 'home', '/privacy-policy/': 'privacy', '/terms/': 'terms' };
+  const pageNames = { '/': 'home', '/7-day-procrastination-guide/': 'guide', '/privacy-policy/': 'privacy', '/terms/': 'terms' };
   const knownSources = ['youtube', 'tiktok', 'instagram', 'facebook', 'linkedin', 'google', 'newsletter', 'test'];
   const tagged = new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
   let source = 'direct_or_unknown';
