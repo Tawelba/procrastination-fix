@@ -7,6 +7,8 @@ const placements = new Map([
   ['todoist_click', new Set(['bento', 'walkthrough', 'footer_cta'])],
   ['focus_start', new Set(['hero'])],
   ['focus_complete', new Set(['hero'])],
+  ['workbook_sample_open', new Set(['workbook'])],
+  ['workbook_checkout_click', new Set(['workbook'])],
 ]);
 
 function record(env, url, event, placement, source) {
