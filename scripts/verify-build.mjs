@@ -57,10 +57,11 @@ assert.equal((guide.match(/<h2\b[^>]*>Day [1-7]:/g) || []).length, 7, 'The guide
 assert.match(guide, /href="\/#focus-session"/);
 assert.match(guide, /href="\/pdf-guide\.pdf"[^>]*data-site-placement="guide"[^>]*\bdownload\b/);
 const referralLinks = [...homepage.matchAll(/<a\b[^>]*href="https:\/\/get\.todoist\.io\/4ho427mf6tge-H"[^>]*>/g)];
-assert.equal(referralLinks.length, 3, 'All three Todoist links must use the verified account-issued referral link');
+assert.equal(referralLinks.length, 1, 'The homepage must have one verified Todoist referral link');
 for (const [link] of referralLinks) {
   assert.match(link, /rel="[^"]*sponsored/, 'Referral link must declare sponsored');
   assert.match(link, /data-site-event="todoist_click"/, 'Referral link must be tracked');
+  assert.match(link, /data-site-placement="walkthrough"/, 'Referral link must be in the walkthrough');
 }
 const trackedPdfLinks = [...homepage.matchAll(/<a\b[^>]*href="\/pdf-guide\.pdf"[^>]*data-site-event="pdf_click"[^>]*>/g)];
 assert.equal(trackedPdfLinks.length, 3, 'The header, bento and lower PDF links must be tracked');
