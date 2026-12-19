@@ -1,0 +1,14 @@
+---
+interface Props {
+  heading?: 'h2' | 'h3';
+}
+
+const { heading: Heading = 'h3' } = Astro.props;
+---
+
+<aside class="surface-soft border-ui flex h-full flex-col justify-center rounded-2xl border p-5" aria-label="Optional email reminders">
+  <Heading class="text-lg font-extrabold tracking-tight">One reminder a day for 7 days</Heading>
+  <p class="text-muted mt-2 text-sm leading-6">Get one exercise from the guide each day after you confirm your email. Unsubscribe anytime.</p>
+  <a class="focus-ring text-link mt-2 inline-flex min-h-11 items-center font-bold underline underline-offset-4" href="https://preview.mailerlite.io/forms/2878391/207326287839102923/share">Sign up for email reminders</a>
+  <p class="text-muted text-sm">Signup is hosted by MailerLite. <a class="focus-ring text-link underline underline-offset-4" href="/privacy-policy/#guide-email-reminders">How we use your email</a></p>
+</aside>

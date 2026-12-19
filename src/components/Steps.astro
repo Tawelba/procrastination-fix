@@ -1,5 +1,6 @@
 ---
 import { todoistReferralUrl } from '../config/affiliate';
+import GuideReminders from './GuideReminders.astro';
 ---
 
 <section class="surface-soft py-16 lg:py-24" id="how-it-works" aria-labelledby="how-it-works-title">
@@ -36,15 +37,18 @@ import { todoistReferralUrl } from '../config/affiliate';
         <p class="text-muted mt-3 leading-7">At the end of the day, review what you finished. Adjust your plan for tomorrow.</p>
       </article>
 
-      <article class="bento-card grid items-center gap-5 rounded-3xl border p-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:p-8 lg:col-span-2">
-        <div>
-          <h3 class="text-xl font-extrabold tracking-tight">Try the free 7-day guide</h3>
-          <p class="text-muted mt-2 leading-7">One practical exercise per day, plus a checklist. No email required.</p>
+      <article class="bento-card grid items-center gap-5 rounded-3xl border p-6 sm:p-8 lg:col-span-2 lg:grid-cols-2">
+        <div class="flex flex-col gap-4">
+          <div>
+            <h3 class="text-xl font-extrabold tracking-tight">Try the free 7-day guide</h3>
+            <p class="text-muted mt-2 leading-7">One practical exercise per day, plus a checklist. No email required.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a class="action-button focus-ring text-center" href="/pdf-guide.pdf" data-site-event="pdf_click" data-site-placement="bento" download>Download the free PDF</a>
+            <a class="focus-ring text-link inline-flex min-h-11 items-center py-2 font-bold underline underline-offset-4" href="/7-day-procrastination-guide/">Read the guide online</a>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <a class="action-button focus-ring text-center" href="/pdf-guide.pdf" data-site-event="pdf_click" data-site-placement="bento" download>Download the free PDF</a>
-          <a class="focus-ring text-link inline-flex min-h-11 items-center py-2 font-bold underline underline-offset-4" href="/7-day-procrastination-guide/">Read the guide online</a>
-        </div>
+        <GuideReminders />
       </article>
     </div>
   </div>
