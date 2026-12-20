@@ -12,11 +12,13 @@
   --surface: #ffffff;
   --surface-soft: #f1f5f9;
   --ink: #1f2937;
-  --muted: #4b5563;
+  --theme-muted: #4b5563;
+  --muted: var(--theme-muted);
   --subtle: #6b7280;
   --border: #d1d5db;
   --hero: linear-gradient(135deg, #4c4599 0%, #643d8a 100%);
-  --link: #9a3412;
+  --theme-link: #9a3412;
+  --link: var(--theme-link);
   --positive: #166534;
   --cta: linear-gradient(135deg, #5b3f91 0%, #43306f 100%);
   --footer: #1f2937;
@@ -28,13 +30,13 @@
   --surface: #1f2937;
   --surface-soft: #374151;
   --ink: #f9fafb;
-  --muted: #d1d5db;
+  --theme-muted: #d1d5db;
   --subtle: #9ca3af;
   --border: #4b5563;
   --hero: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%);
   --cta: linear-gradient(135deg, #4c1d95 0%, #312e81 100%);
   --footer: #000000;
-  --link: #fdba74;
+  --theme-link: #fdba74;
   --positive: #86efac;
   color-scheme: dark;
 }
@@ -60,6 +62,11 @@ a, button { transition: color .2s, background-color .2s, border-color .2s, trans
   background-color: #e8edf5;
   border-color: #c5cfdd;
   color: #1f2937;
+}
+.guide-reminders {
+  --muted: var(--theme-muted);
+  --link: var(--theme-link);
+  color: var(--ink);
 }
 .hero-bg { background: var(--hero); }
 .cta-bg { background: var(--cta); }
