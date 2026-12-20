@@ -79,6 +79,46 @@ a, button { transition: color .2s, background-color .2s, border-color .2s, trans
 .action-button:hover { background: #9a3412; transform: translateY(-2px); box-shadow: 0 14px 34px rgba(67, 20, 7, .35); }
 .focus-ring:focus-visible { outline: 3px solid #fb923c; outline-offset: 3px; }
 
+#top a[href="#focus-session"],
+#focus-session .action-button {
+  background-color: #fbbf24;
+  color: #422006;
+  box-shadow: 0 10px 28px rgba(66, 32, 6, .2);
+}
+#top a[href="#focus-session"]:hover,
+#focus-session .action-button:hover { background-color: #fcd34d; }
+#top a[href="#focus-session"]:focus-visible { outline-color: #fff; }
+#focus-session .action-button:focus-visible { outline-color: var(--ink); }
+
+#how-it-works a[data-site-event="pdf_click"],
+header a[data-site-event="pdf_click"],
+#todoist-cta a[data-site-event="pdf_click"] {
+  background-color: #dbeafe;
+  color: #1e3a8a;
+  box-shadow: inset 0 0 0 1px #5575a8;
+}
+#how-it-works a[data-site-event="pdf_click"]:hover,
+header a[data-site-event="pdf_click"]:hover,
+#todoist-cta a[data-site-event="pdf_click"]:hover { background-color: #bfdbfe; }
+#how-it-works a[href="/7-day-procrastination-guide/"] { color: #1e40af; }
+#how-it-works a[data-site-event="pdf_click"]:focus-visible,
+#how-it-works a[href="/7-day-procrastination-guide/"]:focus-visible { outline-color: #1e40af; }
+header a[data-site-event="pdf_click"]:focus-visible,
+#todoist-cta a[data-site-event="pdf_click"]:focus-visible { outline-color: #fff; }
+
+#workbook a[data-site-event="workbook_checkout_click"] {
+  background-color: #115e59;
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(17, 94, 89, .22);
+}
+#workbook a[data-site-event="workbook_checkout_click"]:hover { background-color: #134e4a; }
+[data-theme="dark"] #workbook a[data-site-event="workbook_checkout_click"] {
+  box-shadow: inset 0 0 0 1px #5eead4, 0 10px 28px rgba(17, 94, 89, .22);
+}
+#workbook a[data-site-event="workbook_checkout_click"]:focus-visible { outline-color: var(--ink); }
+#workbook a[data-site-event="workbook_sample_open"] { color: #115e59; }
+#workbook a[data-site-event="workbook_sample_open"]:focus-visible { outline-color: #115e59; }
+
 .focus-input {
   width: 100%;
   min-height: 44px;
