@@ -1,8 +1,8 @@
 ---
 const reasons = [
-  ['01', 'Less decision friction', 'Three priorities give your attention somewhere specific to land.'],
-  ['02', 'A smaller commitment', 'Five minutes gives you time to take the first step. A 25-minute block gives you room to keep going.'],
-  ['03', 'A simple check-in', 'Tell a friend or colleague what you plan to work on. After the session, send them a quick update on what you finished.']
+  ['Less decision friction', 'Three priorities give your attention somewhere specific to land.'],
+  ['A smaller commitment', 'Five minutes gives you time to take the first step. A 25-minute block gives you room to keep going.'],
+  ['A simple check-in', 'Tell a friend or colleague what you plan to work on. After the session, send them a quick update on what you finished.']
 ];
 ---
 <section class="surface py-16 lg:py-24" id="why-it-works" aria-labelledby="why-it-works-title">
@@ -12,19 +12,16 @@ const reasons = [
       <p class="section-copy mt-3">The system reduces the three pressures that keep work stuck.</p>
     </div>
     <div class="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)]">
-      {reasons.map(([number, title, copy], index) => (
+      {reasons.map(([title, copy], index) => (
         <article class:list={[
           'surface border-ui rounded-3xl border p-6 sm:p-8',
-          index === 0 && 'flex flex-col items-start lg:row-span-2 lg:justify-between',
+          index === 0 && 'flex flex-col items-start lg:row-span-2 lg:justify-center',
         ]}>
-          <span class="grid h-10 w-10 place-items-center rounded-xl bg-orange-100 text-sm font-extrabold text-orange-800" aria-hidden="true">{number}</span>
-          <div class:list={[index === 0 ? 'mt-6 lg:mt-14' : 'mt-4']}>
-            <h3 class:list={[
-              'font-extrabold tracking-tight',
-              index === 0 ? 'text-2xl sm:text-3xl' : 'text-xl',
-            ]}>{title}</h3>
-            <p class="text-muted mt-2 max-w-sm leading-7">{copy}</p>
-          </div>
+          <h3 class:list={[
+            'font-extrabold tracking-tight',
+            index === 0 ? 'text-2xl sm:text-3xl' : 'text-xl',
+          ]}>{title}</h3>
+          <p class="text-muted mt-2 max-w-sm leading-7">{copy}</p>
         </article>
       ))}
     </div>
