@@ -8,14 +8,15 @@ interface Props {
   description: string;
   canonical?: string;
   robots?: string;
+  palette?: 'focus';
 }
 
-const { title, description, canonical = Astro.url.pathname, robots = 'index, follow' } = Astro.props;
+const { title, description, canonical = Astro.url.pathname, robots = 'index, follow', palette } = Astro.props;
 const canonicalUrl = new URL(canonical, Astro.site ?? Astro.url.origin);
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-palette={palette}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />

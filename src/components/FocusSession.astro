@@ -1,6 +1,6 @@
 <section class="mx-auto w-full max-w-lg scroll-mt-20 rounded-3xl border border-white/20 bg-white/10 p-2 shadow-2xl sm:p-3 lg:mx-0" id="focus-session" aria-labelledby="focus-session-title" tabindex="-1">
-  <div class="surface text-ink rounded-2xl p-5 sm:p-7">
-    <header class="border-ui border-b pb-4">
+  <div class="surface text-ink rounded-2xl p-4 sm:p-6">
+    <header class="border-ui border-b pb-3">
       <h2 class="text-2xl font-extrabold tracking-tight" id="focus-session-title">Work on one thing</h2>
       <p class="text-muted mt-1 text-sm leading-6">Pick a first action small enough to start now.</p>
     </header>
@@ -9,7 +9,7 @@
       <p class="text-muted mt-4 text-sm">Use a five-minute timer on your device, or follow the <a class="focus-ring text-link underline" href="#how-it-works">three-step system</a>.</p>
     </noscript>
 
-    <form class="mt-4 space-y-4" data-focus-plan hidden>
+    <form class="mt-3 space-y-3" data-focus-plan hidden>
       <div class="surface-soft rounded-xl p-3 text-sm" data-saved-step hidden>
         <p class="text-muted font-semibold">Your saved next step</p>
         <p class="mt-1 wrap-anywhere" data-saved-copy></p>
@@ -73,8 +73,11 @@
         <button type="submit" class="action-button focus-ring">Save on this device</button>
         <button class="focus-link focus-ring" type="button" data-copy-step>Copy next step</button>
       </div>
-      <a class="focus-link focus-ring block w-fit" href="#todoist-walkthrough">Plan your next three tasks</a>
       <button class="focus-link focus-ring" type="button" data-reset-focus>Start another session</button>
+      <div class="surface-soft rounded-xl px-3 py-1">
+        <a class="focus-link focus-ring inline-flex items-center" href="#todoist-walkthrough">Plan your next three tasks</a>
+        <p class="text-muted pb-2 text-sm">See the Todoist walkthrough on this site.</p>
+      </div>
     </form>
 
     <p class="sr-only" role="status" data-focus-result-announcement></p>

@@ -2,19 +2,15 @@
 import FocusSession from './FocusSession.astro';
 ---
 
-<section class="hero-bg relative overflow-hidden pb-20 pt-48 text-white lg:pb-24 lg:pt-40" id="top">
+<section class="hero-bg relative pb-10 pt-32 text-white lg:pb-18 lg:pt-28" id="top">
   <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_25%_45%,rgba(255,255,255,.13),transparent_33%),radial-gradient(circle_at_80%_75%,rgba(255,255,255,.08),transparent_30%)]"></div>
-  <div class="container-shell relative z-10 grid items-center gap-14 lg:grid-cols-[1.08fr_.92fr] lg:gap-18">
-    <div class="text-center lg:text-left">
-      <h1 class="text-balance text-5xl font-black leading-[1.02] tracking-[-.055em] sm:text-6xl lg:text-7xl">Start with five minutes.</h1>
-      <p class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/80 lg:mx-0">Pick one task and give the first step five minutes. If you’re ready to keep going, choose a 25-minute focus session.</p>
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
-        <a class="action-button focus-ring" href="#focus-session">Start a focus session</a>
-        <a class="focus-ring px-4 py-3 font-bold text-white no-underline hover:text-orange-100" href="#how-it-works">See the 3-step system</a>
-      </div>
-      <p class="mt-4 text-sm text-white/65">Simple enough to use today. No perfect routine required.</p>
+  <div class="container-shell relative grid items-center gap-5 lg:grid-cols-[1.08fr_.92fr] lg:gap-14">
+    <div>
+      <h1 class="max-w-xl text-balance text-4xl font-black leading-[1.04] tracking-[-.055em] sm:text-5xl lg:text-7xl">Start with five minutes.</h1>
+      <p class="mt-3 max-w-lg leading-6 text-white/85 lg:mt-5 lg:text-lg lg:leading-8">Pick one task and give the first step five minutes. Choose 25 minutes when you’re ready to keep going.</p>
     </div>
     <FocusSession />
+    <a class="focus-ring w-fit py-3 text-sm font-bold text-white underline underline-offset-4 lg:col-start-1 lg:row-start-2" href="#how-it-works">See the 3-step system</a>
   </div>
 </section>
 
