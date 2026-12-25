@@ -19,8 +19,14 @@
       linkedin: ['linkedin.com'],
       google: ['google.com', 'google.com.gh'],
     };
-    source = referrer.origin === location.origin ? 'internal' :
-      Object.keys(domains).find((key) => domains[key].some(matches)) || 'other';
+    if (referrer.origin === location.origin) {
+      // Preserve a recognized campaign on the next same-origin page without cookies,
+      // storage, URL rewrites, or transmitting the referrer itself.
+      const previousSource = referrer.searchParams.get('utm_source')?.toLowerCase();
+      source = knownSources.includes(previousSource) ? previousSource : 'internal';
+    } else {
+      source = Object.keys(domains).find((key) => domains[key].some(matches)) || 'other';
+    }
   }
 
   function send(name, placement) {
