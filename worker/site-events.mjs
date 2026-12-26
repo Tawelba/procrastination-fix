@@ -1,6 +1,6 @@
 const eventPath = '/api/site-event';
 const guidePath = '/pdf-guide.pdf';
-const sources = new Set(['direct_or_unknown', 'internal', 'other', 'youtube', 'tiktok', 'instagram', 'facebook', 'linkedin', 'google', 'newsletter', 'test']);
+const sources = new Set(['direct_or_unknown', 'internal', 'other', 'youtube', 'tiktok', 'instagram', 'facebook', 'whatsapp', 'linkedin', 'google', 'newsletter', 'test']);
 const placements = new Map([
   ['page_view', new Set(['home', 'guide', 'privacy', 'terms'])],
   ['pdf_click', new Set(['header', 'bento', 'footer_cta', 'guide'])],

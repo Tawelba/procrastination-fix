@@ -2,7 +2,7 @@
   if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
 
   const pageNames = { '/': 'home', '/7-day-procrastination-guide/': 'guide', '/privacy-policy/': 'privacy', '/terms/': 'terms' };
-  const knownSources = ['youtube', 'tiktok', 'instagram', 'facebook', 'linkedin', 'google', 'newsletter', 'test'];
+  const knownSources = ['youtube', 'tiktok', 'instagram', 'facebook', 'whatsapp', 'linkedin', 'google', 'newsletter', 'test'];
   const tagged = new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
   let source = 'direct_or_unknown';
   if (knownSources.includes(tagged)) {
@@ -16,6 +16,7 @@
       tiktok: ['tiktok.com'],
       instagram: ['instagram.com'],
       facebook: ['facebook.com', 'fb.com'],
+      whatsapp: ['whatsapp.com', 'wa.me'],
       linkedin: ['linkedin.com'],
       google: ['google.com', 'google.com.gh'],
     };

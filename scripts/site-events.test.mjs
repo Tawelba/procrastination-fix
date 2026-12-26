@@ -183,3 +183,29 @@ test('all dynamic responses mirror static protective headers, disallow CORS and 
     assert.equal(r.response.headers.get('Access-Control-Allow-Origin'),null);
   }
 });
+
+test('WhatsApp tagging measures guide and premium interest without storing identity', async () => {
+  const home = browser({path:'/?utm_source=WhatsApp'});
+  home.click('workbook_sample_open','workbook');
+  home.click('workbook_checkout_click','workbook');
+  assert.deepEqual(home.events,[
+    {name:'page_view',placement:'home',source:'whatsapp'},
+    {name:'workbook_sample_open',placement:'workbook',source:'whatsapp'},
+    {name:'workbook_checkout_click',placement:'workbook',source:'whatsapp'}
+  ]);
+  const guide = browser({path:'/7-day-procrastination-guide/',referrer:origin+'/?utm_source=whatsapp'});
+  guide.click('pdf_click','guide');
+  assert.equal(guide.events[0].source,'whatsapp');
+  assert.equal(guide.events[1].source,'whatsapp');
+  assert.equal(browser({referrer:'https://web.whatsapp.com/'}).events[0].source,'whatsapp');
+  assert.equal(browser({referrer:'https://wa.me/'}).events[0].source,'whatsapp');
+  assert.equal(browser({referrer:'https://whatsapp.com.evil.example/'}).events[0].source,'other');
+  assert.equal(browser({path:'/?utm_source=whatsapp-private-number'}).events[0].source,'direct_or_unknown');
+  assert.deepEqual(browser({path:'/?utm_source=whatsapp',gpc:true}).events,[]);
+  for (const [name,placement] of [['page_view','home'],['pdf_click','guide'],['workbook_sample_open','workbook'],['workbook_checkout_click','workbook']]) {
+    assert.deepEqual(await submit(entry(name,placement,'whatsapp')),{
+      status:204,writes:[{indexes:[name],blobs:[name,placement,'whatsapp']}]
+    });
+  }
+  assert.deepEqual(await submit(entry('page_view','home','whatsapp-private-number')),{status:400,writes:[]});
+});
