@@ -13,3 +13,6 @@ dist/
 *.key
 *.p12
 *.pfx
+
+# Keep private workbook review copies out of the public repository.
+output/pdf/*-Review.pdf

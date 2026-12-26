@@ -11,13 +11,39 @@ const placements = new Map([
   ['workbook_checkout_click', new Set(['workbook'])],
 ]);
 
-function record(env, url, event, placement, source) {
-  // Local and hosted previews must never write into production reporting.
-  if (url.origin !== 'https://procrastination-fix.com') return;
+// Anonymous, per-Cloudflare-location budget. No IP address, visitor ID, or
+// other user attribute is used as a key or written to analytics or our logs.
+const analyticsBudgetKey = 'procrastination-fix:anonymous-events:v1';
+const apiHeaders = {
+  'Cache-Control': 'no-store',
+  'Content-Security-Policy': "default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests",
+  'Strict-Transport-Security': 'max-age=31536000',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()',
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'X-Permitted-Cross-Domain-Policies': 'none',
+};
+
+function apiResponse(status, headers = {}) {
+  return new Response(null, { status, headers: { ...apiHeaders, ...headers } });
+}
+
+async function record(env, url, event, placement, source) {
+  // Local and hosted previews must never use production quotas or reporting.
+  if (url.origin !== 'https://procrastination-fix.com') return 'preview';
   try {
+    // Skip recording if the budget cannot be enforced. A missing or failing
+    // binding must not turn analytics into an unbounded write endpoint.
+    const decision = await env.SITE_EVENT_RATE_LIMITER.limit({ key: analyticsBudgetKey });
+    if (!decision || typeof decision.success !== 'boolean') return 'unavailable';
+    if (!decision.success) return 'limited';
     env.SITE_EVENTS.writeDataPoint({ indexes: [event], blobs: [event, placement, source] });
-  } catch (error) {
-    console.error('Site analytics write failed', error);
+    return 'recorded';
+  } catch {
+    // Do not log exception details, request attributes, or submitted bodies.
+    return 'unavailable';
   }
 }
 
@@ -56,20 +82,24 @@ export default {
       const response = await env.ASSETS.fetch(request);
       if (url.pathname === guidePath && request.method === 'GET' && response.status === 200 &&
           !request.headers.has('Range') && !respectsOptOut(request)) {
-        record(env, url, 'pdf_served', 'guide', 'direct_or_unknown');
+        // Analytics is optional: never block a public PDF download when limited.
+        await record(env, url, 'pdf_served', 'guide', 'direct_or_unknown');
       }
       return response;
     }
 
-    if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } });
-    if (request.headers.get('Origin') !== url.origin) return new Response(null, { status: 403 });
-    if (respectsOptOut(request)) return new Response(null, { status: 204 });
+    if (request.method !== 'POST') return apiResponse(405, { Allow: 'POST' });
+    if (request.headers.get('Origin') !== url.origin) return apiResponse(403);
+    if (respectsOptOut(request)) return apiResponse(204);
 
     const event = await readEvent(request);
-    if (!event || !placements.get(event.name)?.has(event.placement) || !sources.has(event.source)) {
-      return new Response(null, { status: 400 });
+    if (!event || typeof event !== 'object' || Array.isArray(event) ||
+        Object.keys(event).length !== 3 || !placements.get(event.name)?.has(event.placement) || !sources.has(event.source)) {
+      return apiResponse(400);
     }
-    record(env, url, event.name, event.placement, event.source);
-    return new Response(null, { status: 204 });
+    const result = await record(env, url, event.name, event.placement, event.source);
+    if (result === 'limited') return apiResponse(429, { 'Retry-After': '60' });
+    if (result === 'unavailable') return apiResponse(503);
+    return apiResponse(204);
   },
 };

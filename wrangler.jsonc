@@ -20,6 +20,13 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
+  "ratelimits": [
+    {
+      "name": "SITE_EVENT_RATE_LIMITER",
+      "namespace_id": "17670514",
+      "simple": { "limit": 120, "period": 60 }
+    }
+  ],
   "analytics_engine_datasets": [
     {
       "binding": "SITE_EVENTS",

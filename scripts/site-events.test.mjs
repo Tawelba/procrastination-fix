@@ -66,12 +66,21 @@ test('browser GPC/DNT prevents all event capture', () => {
   }
 });
 const entry = (name, placement, source = 'youtube') => ({name,placement,source});
-async function submit(event, { host = origin, headers = {}, method = 'POST' } = {}) {
-  const writes = [];
-  const env = {SITE_EVENTS: {writeDataPoint(p){writes.push(p);}}, ASSETS:{fetch:async()=>new Response('pdf')}};
-  const request = new Request(host+'/api/site-event',{method,headers:{Origin:host,...headers},...(method==='POST'?{body:JSON.stringify(event)}:{})});
+async function execute(event, { host = origin, headers = {}, method = 'POST', path = '/api/site-event',
+  permitted = true, unavailable = false, missing = false, invalidDecision = false, writeFailure = false,
+  body, assetStatus = 200, assetHeaders = {} } = {}) {
+  const writes = [], limitCalls = [];
+  const env = {SITE_EVENTS: {writeDataPoint(p){if(writeFailure) throw new Error('unavailable'); writes.push(p);}},
+    SITE_EVENT_RATE_LIMITER: {async limit(opts){limitCalls.push(opts); if(unavailable) throw new Error('unavailable'); return invalidDecision ? {} : {success:permitted};}},
+    ASSETS:{fetch:async()=>new Response('pdf',{status:assetStatus,headers:assetHeaders})}};
+  if (missing) delete env.SITE_EVENT_RATE_LIMITER;
+  const request = new Request(host+path,{method,headers:{Origin:host,...headers},...(method==='POST'?{body:body??JSON.stringify(event)}:{})});
   const resp = await worker.fetch(request,env);
-  return {status:resp.status,writes};
+  return {status:resp.status,writes,limitCalls,response:resp};
+}
+async function submit(event, options) {
+  const {status,writes} = await execute(event,options);
+  return {status,writes};
 }
 test('worker accepts distinct real events with correct schema and rejects unapproved labels', async () => {
   for(const name of ['workbook_checkout_click','workbook_sample_open']) {
@@ -96,4 +105,81 @@ test('production HTML exposes both tracked workbook links and analytics handler'
   assert.match(html, /<a\b[^>]*href="https:\/\/payhip\.com\/buy\?link=ZPepF"[^>]*data-site-event="workbook_checkout_click"[^>]*data-site-placement="workbook"/);
   assert.match(html, /<a\b[^>]*href="\/workbook-day-1-sample\.pdf"[^>]*target="_blank"[^>]*data-site-event="workbook_sample_open"[^>]*data-site-placement="workbook"/);
   assert.match(html, /<script\b[^>]*src="\/site-events\.js"/);
+});
+
+test('anonymous shared budget controls analytics writes and never uses visitor attributes', async () => {
+  const ev=entry('workbook_checkout_click','workbook');
+  const accepted=await execute(ev,{headers:{'CF-Connecting-IP':'192.0.2.1'}});
+  const second=await execute(ev,{headers:{'CF-Connecting-IP':'192.0.2.2','User-Agent':'synthetic'}});
+  const denied=await execute(ev,{permitted:false});
+  assert.equal(accepted.status,204);
+  assert.deepEqual(accepted.limitCalls,[{key:'procrastination-fix:anonymous-events:v1'}]);
+  assert.deepEqual(second.limitCalls,accepted.limitCalls);
+  assert.deepEqual(accepted.writes,[{indexes:['workbook_checkout_click'],blobs:['workbook_checkout_click','workbook','youtube']}]);
+  assert.equal(denied.status,429);
+  assert.equal(denied.response.headers.get('Retry-After'),'60');
+  assert.deepEqual(denied.writes,[]);
+});
+
+test('unavailable or malformed budget response fails closed for analytics only', async () => {
+  const ev=entry('pdf_click','guide');
+  for (const options of [{missing:true},{unavailable:true},{invalidDecision:true},{writeFailure:true}]) {
+    const r=await execute(ev,options);
+    assert.equal(r.status,503);
+    assert.deepEqual(r.writes,[]);
+  }
+  const pdf=await execute(null,{method:'GET',path:'/pdf-guide.pdf',unavailable:true});
+  assert.equal(pdf.status,200);
+  assert.equal(await pdf.response.text(),'pdf');
+  assert.deepEqual(pdf.writes,[]);
+});
+
+test('privacy opt-outs, previews, invalid inputs and invalid origins do not consume the budget', async () => {
+  const ev=entry('page_view','home');
+  for (const [event,options,status] of [
+    [ev,{headers:{DNT:'1'}},204], [ev,{headers:{'Sec-GPC':'1'}},204],
+    [ev,{host:'https://preview.example'},204], [ev,{headers:{Origin:'https://untrusted.example'}},403],
+    [ev,{method:'GET'},405], [ev,{method:'OPTIONS'},405],
+    [{...ev,unexpected:'synthetic'}, {}, 400], [ev,{body:'{invalid'},400],
+    [ev,{body:JSON.stringify({...ev,source:'x'.repeat(300)})},400], [[],{},400],
+  ]) {
+    const r=await execute(event,options);
+    assert.equal(r.status,status);
+    assert.deepEqual(r.limitCalls,[]);
+    assert.deepEqual(r.writes,[]);
+  }
+});
+
+test('PDF analytics shares the event budget without denying the actual download', async () => {
+  const options={method:'GET',path:'/pdf-guide.pdf',assetHeaders:{'Content-Type':'application/pdf','Cache-Control':'public, max-age=600'}};
+  const success=await execute(null,options);
+  const denied=await execute(null,{...options,permitted:false});
+  assert.equal(success.status,200);
+  assert.deepEqual(success.limitCalls,[{key:'procrastination-fix:anonymous-events:v1'}]);
+  assert.deepEqual(success.writes,[{indexes:['pdf_served'],blobs:['pdf_served','guide','direct_or_unknown']}]);
+  assert.equal(denied.status,200);
+  assert.equal(await denied.response.text(),'pdf');
+  assert.deepEqual(denied.writes,[]);
+  assert.equal(denied.response.headers.get('Cache-Control'),'public, max-age=600');
+  for (const overrides of [{headers:{Range:'bytes=0-10'}},{headers:{DNT:'1'}},{method:'HEAD'},{assetStatus:206},{host:'https://preview.example'}]) {
+    const r=await execute(null,{...options,...overrides});
+    assert.deepEqual(r.limitCalls,[]);
+    assert.deepEqual(r.writes,[]);
+  }
+});
+
+test('all dynamic responses mirror static protective headers, disallow CORS and are not cached', async () => {
+  const text=await readFile(new URL('../public/_headers',import.meta.url),'utf8');
+  const expected=text.split(/\r?\n/).map(line=>line.match(/^\s+([^:]+):\s*(.+)$/)).filter(Boolean).map(([,name,value])=>[name,value]);
+  assert.ok(expected.length>=8);
+  const ev=entry('page_view','home');
+  for (const [event,options,status] of [[ev,{},204],[ev,{headers:{Origin:'https://untrusted.example'}},403],
+    [null,{},400],[ev,{method:'OPTIONS'},405],[ev,{permitted:false},429],[ev,{missing:true},503],
+    [ev,{headers:{DNT:'1'}},204]]) {
+    const r=await execute(event,options);
+    assert.equal(r.status,status);
+    for (const [name,value] of expected) assert.equal(r.response.headers.get(name),value);
+    assert.equal(r.response.headers.get('Cache-Control'),'no-store');
+    assert.equal(r.response.headers.get('Access-Control-Allow-Origin'),null);
+  }
 });
