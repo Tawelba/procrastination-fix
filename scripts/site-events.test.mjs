@@ -209,3 +209,18 @@ test('WhatsApp tagging measures guide and premium interest without storing ident
   }
   assert.deepEqual(await submit(entry('page_view','home','whatsapp-private-number')),{status:400,writes:[]});
 });
+
+test('dedicated workbook route preserves anonymous WhatsApp attribution and offer events', async () => {
+  const b=browser({path:'/workbook/?utm_source=whatsapp'});
+  b.click('workbook_sample_open','workbook');
+  b.click('workbook_checkout_click','workbook');
+  assert.deepEqual(b.events, [
+    {name:'page_view',placement:'workbook',source:'whatsapp'},
+    {name:'workbook_sample_open',placement:'workbook',source:'whatsapp'},
+    {name:'workbook_checkout_click',placement:'workbook',source:'whatsapp'},
+  ]);
+  assert.deepEqual(await submit(entry('page_view','workbook','whatsapp')), {
+    status:204,writes:[{indexes:['page_view'],blobs:['page_view','workbook','whatsapp']}],
+  });
+  assert.deepEqual(browser({path:'/workbook/?utm_source=whatsapp',gpc:true}).events,[]);
+});

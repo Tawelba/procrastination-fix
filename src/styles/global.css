@@ -113,7 +113,7 @@ header a[data-site-event="pdf_click"]:focus-visible,
   box-shadow: inset 0 0 0 1px #5eead4, 0 10px 28px rgba(17, 94, 89, .22);
 }
 #workbook a[data-site-event="workbook_checkout_click"]:focus-visible { outline-color: var(--ink); }
-#workbook a[data-site-event="workbook_sample_open"] { color: #115e59; }
+#workbook a[data-site-event="workbook_sample_open"]:not(.action-button) { color: #115e59; }
 #workbook a[data-site-event="workbook_sample_open"]:focus-visible { outline-color: #115e59; }
 
 .focus-input {
@@ -260,7 +260,7 @@ html[data-palette="focus"] {
   }
   #workbook a[data-site-event="workbook_checkout_click"]:hover { background: var(--primary-hover); box-shadow: none; }
   #how-it-works a[href="/7-day-procrastination-guide/"],
-  #workbook a[data-site-event="workbook_sample_open"] { color: var(--link); }
+  #workbook a[data-site-event="workbook_sample_open"]:not(.action-button) { color: var(--link); }
   :is(.focus-ring, a.focus-ring):focus-visible,
   .focus-duration:has(:focus-visible) { outline-color: var(--focus); }
   .footer-bg { color: var(--footer-ink); }

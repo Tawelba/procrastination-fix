@@ -44,7 +44,8 @@ for (const file of htmlFiles) {
 }
 assert.match(await readFile(path.join(root, '404.html'), 'utf8'), /name="robots" content="noindex, follow"/);
 const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
-assert.equal((sitemap.match(/<loc>/g) || []).length, 4);
+assert.equal((sitemap.match(/<loc>/g) || []).length, 5);
+assert.ok(sitemap.includes('<loc>https://procrastination-fix.com/workbook/</loc>'));
 assert.ok(sitemap.includes('<loc>https://procrastination-fix.com/7-day-procrastination-guide/</loc>'));
 assert.ok(!sitemap.includes('404'));
 assert.match(await readFile(path.join(root, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/procrastination-fix\.com\/sitemap\.xml/);
@@ -69,3 +70,34 @@ assert.equal(trackedPdfLinks.length, 3, 'The header, bento and lower PDF links m
 for (const [link] of trackedPdfLinks) assert.match(link, /\bdownload(?:[\s=>])/, 'PDF link must support direct download');
 assert.doesNotMatch(homepage, /csgt3ohsx0hb/, 'Do not restore the old affiliate-program landing-page link');
 console.log(`Passed: ${htmlFiles.length} HTML pages, ${checked} local links/assets, PDF signature, sitemap, robots, CSP-compatible scripts and 404 indexing.`);
+
+// A fragment is invisible to link-preview crawlers; each offer therefore has
+// its own public HTML route and its own preview image.
+const workbook = await readFile(path.join(root, 'workbook', 'index.html'), 'utf8');
+const cards = [
+  [homepage, '/', 'Procrastination Fix | Small steps. Better focus.', 'og-home-v2.jpg'],
+  [guide, '/7-day-procrastination-guide/', 'Free 7-Day Procrastination Guide', 'og-guide-v2.jpg'],
+  [workbook, '/workbook/', '30-Day Focus Workbook | Preview 5 pages free', 'og-workbook-v2.jpg'],
+];
+for (const [html, route, title, image] of cards) {
+  const url = 'https://procrastination-fix.com' + route;
+  assert.ok(html.includes(`<meta property="og:title" content="${title}"`));
+  assert.ok(html.includes(`<meta property="og:url" content="${url}"`));
+  assert.ok(html.includes(`<meta property="og:image" content="https://procrastination-fix.com/${image}"`));
+  assert.ok(html.includes(`<meta name="twitter:image" content="https://procrastination-fix.com/${image}"`));
+  assert.ok(html.includes('<meta property="og:image:width" content="1200"'));
+  assert.ok(html.includes('<meta property="og:image:height" content="630"'));
+  assert.ok(html.includes('<meta property="og:image:alt" content="'));
+  const asset = await readFile(path.join(root, image));
+  assert.deepEqual([...asset.subarray(0, 2)], [255, 216], 'Preview must be a JPEG');
+  assert.ok(asset.length < 500_000, 'Preview must be lightweight');
+}
+assert.deepEqual(await readFile(path.join(root, 'og-image.jpg')), await readFile(path.join(root, 'og-home-v2.jpg')), 'Old image URL must also reflect current branding');
+assert.doesNotMatch(homepage, /Stop Procrastinating For Good/);
+assert.match(homepage, /id="workbook"/);
+assert.match(workbook, /<h1[^>]*id="workbook-title"[^>]*>The 30-Day Focus Workbook<\/h1>/);
+assert.match(workbook, /href="\/workbook-day-1-sample\.pdf"[^>]*target="_blank"[^>]*data-site-event="workbook_sample_open"/);
+assert.match(workbook, /href="https:\/\/payhip\.com\/buy\?link=ZPepF"[^>]*data-site-event="workbook_checkout_click"/);
+assert.ok(workbook.indexOf('Preview 5 pages free (PDF, new tab)') < workbook.indexOf('What you get'), 'Sample must be visible before detailed feature list');
+assert.deepEqual(files.filter(file => file.endsWith('.pdf')).map(file => path.basename(file)).sort(), ['pdf-guide.pdf', 'workbook-day-1-sample.pdf'], 'No paid workbook or private draft in public build');
+console.log('Passed: three distinct social cards, current fallback image, public sample destination, checkout and PDF allowlist.');
