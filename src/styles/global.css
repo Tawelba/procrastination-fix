@@ -267,3 +267,47 @@ html[data-palette="focus"] {
   .footer-bg .focus-ring:focus-visible { outline-color: #a9dfd5; }
   [aria-label="Key benefits"] b { color: var(--positive); }
 }
+
+/* Focus Journey: scoped to the existing timer and approved palette. */
+#focus-session .journey-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem}
+#focus-session .journey-eyebrow{color:var(--link);font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:0 0 .2rem}
+#focus-session .journey-count{display:flex;align-items:center;gap:.35rem;white-space:nowrap;padding:.4rem .6rem;border:1px solid var(--card-border);border-radius:.75rem;color:var(--muted);font-size:.8rem;font-weight:750}
+#focus-session .journey-count svg,#focus-session .journey-node svg,#focus-session .journey-reward-icon svg,#focus-session .journey-workbook>svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;width:1.2rem;height:1.2rem;flex:none}
+#focus-session .journey-count svg{color:var(--link)}
+#focus-session .journey-progress{margin-top:.9rem;background:var(--surface-soft);border:1px solid var(--card-border);padding:.85rem;border-radius:1rem}
+#focus-session .journey-progress-meta{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem}
+#focus-session .journey-progress-meta strong{font-size:1.85rem;font-variant-numeric:tabular-nums;font-weight:850;letter-spacing:-.045em;line-height:1}
+#focus-session .journey-progress-meta span{font-size:.82rem;color:var(--muted);font-weight:650}
+#focus-session progress{display:block;width:100%;height:10px;margin:.8rem 0 .65rem;appearance:none;border:0;border-radius:99px;background:var(--surface)}
+#focus-session progress::-webkit-progress-bar{background:var(--surface);border-radius:99px}
+#focus-session progress::-webkit-progress-value{background:var(--link);border-radius:99px}
+#focus-session progress::-moz-progress-bar{background:var(--link);border-radius:99px}
+#focus-session .journey-milestones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.2rem;text-align:center;list-style:none;padding:0;margin:0}
+#focus-session .journey-milestones li{display:flex;flex-direction:column;align-items:center;gap:.3rem;color:var(--muted);font-size:.7rem;font-weight:700;white-space:nowrap}
+#focus-session .journey-node{display:grid;place-items:center;width:2rem;height:2rem;background:var(--surface);border:1px solid var(--card-border);border-radius:50%;font-size:.8rem}
+#focus-session .journey-milestones [data-state=next] .journey-node{border:2px solid var(--link);color:var(--link)}
+#focus-session .journey-milestones [data-state=earned] .journey-node{background:#e5c772;color:#20291e;border-color:#9f7f35}
+#focus-session .journey-reward{display:flex;align-items:center;gap:.6rem;margin-top:.85rem;padding:.65rem .7rem;border-radius:.8rem;background:#f7efd7;color:#20291e}
+html[data-theme=dark] #focus-session .journey-reward{background:#3c432e;color:var(--ink)}
+#focus-session .journey-reward-icon{display:grid;place-items:center;background:#e5c772;color:#20291e;width:2rem;height:2rem;flex:none;border-radius:.6rem}
+#focus-session .journey-reward strong{display:block;font-size:.86rem;line-height:1.3}
+#focus-session .journey-reward div>span{display:block;color:inherit;font-size:.75rem;line-height:1.4;margin-top:.1rem}
+#focus-session .journey-celebrate{animation:journey-earned .45s ease-out}
+@keyframes journey-earned{0%{transform:scale(.98);opacity:.75}55%{transform:scale(1.012)}100%{transform:scale(1);opacity:1}}
+#focus-session .journey-workbook{display:flex;align-items:flex-start;gap:.65rem;border-top:1px solid var(--card-border);margin-top:1rem;padding-top:.85rem}
+#focus-session .journey-workbook>svg{width:2.2rem;height:2.2rem;padding:.4rem;background:var(--surface-soft);color:var(--link);border-radius:.55rem}
+#focus-session .journey-workbook strong{font-size:.875rem}
+#focus-session .journey-workbook p{color:var(--muted);font-size:.8rem;line-height:1.5;margin:.15rem 0}
+#focus-session .journey-workbook a{padding-block:.4rem}
+#focus-session .journey-privacy{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 .8rem;border-top:1px solid var(--card-border);padding-top:.3rem;color:var(--muted);font-size:.75rem}
+#focus-session .journey-privacy button{font-size:.75rem}
+#focus-session [hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){#focus-session .journey-celebrate{animation:none}}
+
+.journey-hero-eyebrow{color:var(--link);margin:0 0 .55rem}
+.journey-hero-steps{margin:1.75rem 0 0;list-style:none;padding:0;border-top:1px solid var(--card-border)}
+.journey-hero-steps li{display:flex;align-items:center;gap:.9rem;padding:.85rem 0;border-bottom:1px solid var(--card-border);color:var(--ink)}
+.journey-hero-steps strong{font-size:.95rem}
+.journey-hero-steps p{color:var(--muted);font-size:.83rem;line-height:1.5}
+.journey-hero-icon{display:grid;place-items:center;width:2.7rem;height:2.7rem;flex:none;background:var(--surface-soft);border-radius:.7rem;color:var(--link)}
+.journey-hero-icon svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}

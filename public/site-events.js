@@ -41,6 +41,9 @@
   if (page) send('page_view', page);
   document.addEventListener('focus-session-start', () => send('focus_start', 'hero'));
   document.addEventListener('focus-session-complete', () => send('focus_complete', 'hero'));
+  document.addEventListener('focus-milestone', event => { if ([5, 10, 15, 20, 25].includes(event.detail)) send('focus_milestone', 'focus_' + event.detail); });
+  document.addEventListener('focus-journey-complete', () => send('focus_journey_complete', 'hero'));
+  document.addEventListener('focus-journey-resume', () => send('focus_journey_resume', 'hero'));
 
   function trackLink(event) {
     if (!(event.target instanceof Element)) return;

@@ -224,3 +224,21 @@ test('dedicated workbook route preserves anonymous WhatsApp attribution and offe
   });
   assert.deepEqual(browser({path:'/workbook/?utm_source=whatsapp',gpc:true}).events,[]);
 });
+
+test('journey analytics allows only coarse milestone labels and no task data', async () => {
+  const b=browser({path:'/?utm_source=tiktok'});
+  b.listeners['focus-milestone']({detail:5});
+  b.listeners['focus-milestone']({detail:25});
+  b.listeners['focus-milestone']({detail:'private text'});
+  b.listeners['focus-journey-complete']();
+  b.listeners['focus-journey-resume']();
+  b.click('workbook_journey_click','focus_journey');
+  assert.deepEqual(b.events.slice(1),[
+    entry('focus_milestone','focus_5','tiktok'),entry('focus_milestone','focus_25','tiktok'),
+    entry('focus_journey_complete','hero','tiktok'),entry('focus_journey_resume','hero','tiktok'),entry('workbook_journey_click','focus_journey','tiktok')
+  ]);
+  for(const event of b.events.slice(1))assert.equal((await submit(event)).status,204);
+  assert.deepEqual(await submit(entry('focus_milestone','private text')),{status:400,writes:[]});
+  assert.deepEqual(await submit({...entry('focus_milestone','focus_5'),task:'private task'}),{status:400,writes:[]});
+  assert.deepEqual(await submit(entry('focus_milestone','focus_5'),{headers:{DNT:'1'}}),{status:204,writes:[]});
+});

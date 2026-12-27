@@ -101,3 +101,16 @@ assert.match(workbook, /href="https:\/\/payhip\.com\/buy\?link=ZPepF"[^>]*data-s
 assert.ok(workbook.indexOf('Preview 5 pages free (PDF, new tab)') < workbook.indexOf('What you get'), 'Sample must be visible before detailed feature list');
 assert.deepEqual(files.filter(file => file.endsWith('.pdf')).map(file => path.basename(file)).sort(), ['pdf-guide.pdf', 'workbook-day-1-sample.pdf'], 'No paid workbook or private draft in public build');
 console.log('Passed: three distinct social cards, current fallback image, public sample destination, checkout and PDF allowlist.');
+
+
+// Canonical green/gold identity: a fresh favicon URL prevents old purple cache,
+// and every offer landing page uses the same accessible wordmark.
+const mark=await readFile(path.join(root,'brand-mark.svg'),'utf8');
+assert.match(mark, /#E5C772/);assert.match(mark, /#245C59/);assert.match(mark, /#A9DFD5/);
+assert.equal(await readFile(path.join(root,'favicon.svg'),'utf8'),mark);
+for(const html of [homepage,guide,workbook]){
+  assert.match(html, /rel="icon"[^>]*href="\/brand-mark\.svg"/);
+  assert.match(html, /<img[^>]*src="\/brand-mark\.svg"[^>]*alt=""/);
+}
+for(const file of htmlFiles)assert.match(await readFile(file,'utf8'),/rel="icon"[^>]*href="\/brand-mark\.svg"/);
+console.log('Passed: consistent green/gold brand mark in headers and favicon on all pages.');

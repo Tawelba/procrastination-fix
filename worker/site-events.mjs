@@ -7,6 +7,10 @@ const placements = new Map([
   ['todoist_click', new Set(['bento', 'walkthrough', 'footer_cta'])],
   ['focus_start', new Set(['hero'])],
   ['focus_complete', new Set(['hero'])],
+  ['focus_milestone', new Set(['focus_5', 'focus_10', 'focus_15', 'focus_20', 'focus_25'])],
+  ['focus_journey_complete', new Set(['hero'])],
+  ['focus_journey_resume', new Set(['hero'])],
+  ['workbook_journey_click', new Set(['focus_journey'])],
   ['workbook_sample_open', new Set(['workbook'])],
   ['workbook_checkout_click', new Set(['workbook'])],
 ]);
