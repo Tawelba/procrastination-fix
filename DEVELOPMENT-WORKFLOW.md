@@ -30,3 +30,11 @@ Canonical source: `C:\Users\rizwe\Tawelba-Projects\Procrastination-Fix`; GitHub 
 7. Write the verified version, exact source commit, test evidence, public link/asset results and any unresolved items into the tracked deployment history. Commit and push source-safe notes; documentation alone does not require a new deployment.
 
 No watcher or automatic deployment on each commit. Approval to review or preview is not approval to publish.
+
+## Social share cards and dedicated workbook landing page (2026-12-27)
+
+- Owner approved three matching 1200 x 630 JPEG cards (homepage, free guide and premium workbook), then explicitly approved commit, push and deployment.
+- Implementation commit: c98e1be68cbf9124ee196302a7a961cefe67cfa5; verified on origin/main. All 14 analytics tests, six HTML pages, 80 local links/assets, PDF allowlist, type check and Wrangler dry-run passed. Isolated 390px mobile and 1280px desktop light/dark browser checks passed, including measured minimum 4.5:1 sample-button text contrast. Private/paid PDFs are not included.
+- Public routes: root, /7-day-procrastination-guide/, /workbook/. Each uses its own Open Graph/Twitter title, description and JPEG; the old image URL is updated; the original /#workbook link still works. New workbook route presents the sample button directly below the title and preserves the Payhip checkout, GH₵99 price, and anonymous campaign attribution.
+- Deployed via npm run deploy at 2026-12-27 10:34 UTC: Cloudflare Worker version 6906f9d5-6e33-493e-8128-c44eec38259d at 100%; deployment be78ffe6-3cfd-474b-b63b-cad249e56b87. Previous known-good version before the campaign release: 4629caf8-49a0-415f-b133-62a133ad3ce4. An equivalent build was also activated after the source push (d80fe387-0b2d-47ed-b5de-0548e7e008f6).
+- Live read-only checks: all three HTML pages matched the committed build after excluding identified Cloudflare edge-added scripts and their newline; three image SHA-256 hashes, legacy social image and site-events.js matched exactly. Both public PDFs, privacy and terms returned HEAD 200; old workbook anchor present; analytics HEAD returned 405 with Allow POST, CSP and no-store. No production analytics test writes, purchases, account changes, or social posts performed. WhatsApp app rendering/cache remains subject to the platform; use fresh URLs.
