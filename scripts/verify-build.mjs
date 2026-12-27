@@ -44,8 +44,9 @@ for (const file of htmlFiles) {
 }
 assert.match(await readFile(path.join(root, '404.html'), 'utf8'), /name="robots" content="noindex, follow"/);
 const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
-assert.equal((sitemap.match(/<loc>/g) || []).length, 5);
+assert.equal((sitemap.match(/<loc>/g) || []).length, 6);
 assert.ok(sitemap.includes('<loc>https://procrastination-fix.com/workbook/</loc>'));
+assert.ok(sitemap.includes('<loc>https://procrastination-fix.com/focus-journey/</loc>'));
 assert.ok(sitemap.includes('<loc>https://procrastination-fix.com/7-day-procrastination-guide/</loc>'));
 assert.ok(!sitemap.includes('404'));
 assert.match(await readFile(path.join(root, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/procrastination-fix\.com\/sitemap\.xml/);
@@ -74,8 +75,10 @@ console.log(`Passed: ${htmlFiles.length} HTML pages, ${checked} local links/asse
 // A fragment is invisible to link-preview crawlers; each offer therefore has
 // its own public HTML route and its own preview image.
 const workbook = await readFile(path.join(root, 'workbook', 'index.html'), 'utf8');
+const journey = await readFile(path.join(root, 'focus-journey', 'index.html'), 'utf8');
 const cards = [
-  [homepage, '/', 'Procrastination Fix | Small steps. Better focus.', 'og-home-v2.jpg'],
+  [homepage, '/', 'Procrastination Fix | Small steps. Visible progress.', 'og-home-v3.jpg'],
+  [journey, '/focus-journey/', 'Free Focus Journey | Make five minutes count', 'og-focus-journey-v1.jpg'],
   [guide, '/7-day-procrastination-guide/', 'Free 7-Day Procrastination Guide', 'og-guide-v2.jpg'],
   [workbook, '/workbook/', '30-Day Focus Workbook | Preview 5 pages free', 'og-workbook-v2.jpg'],
 ];
@@ -92,7 +95,7 @@ for (const [html, route, title, image] of cards) {
   assert.deepEqual([...asset.subarray(0, 2)], [255, 216], 'Preview must be a JPEG');
   assert.ok(asset.length < 500_000, 'Preview must be lightweight');
 }
-assert.deepEqual(await readFile(path.join(root, 'og-image.jpg')), await readFile(path.join(root, 'og-home-v2.jpg')), 'Old image URL must also reflect current branding');
+assert.deepEqual(await readFile(path.join(root, 'og-image.jpg')), await readFile(path.join(root, 'og-home-v3.jpg')), 'Old image URL must also reflect current branding');
 assert.doesNotMatch(homepage, /Stop Procrastinating For Good/);
 assert.match(homepage, /id="workbook"/);
 assert.match(workbook, /<h1[^>]*id="workbook-title"[^>]*>The 30-Day Focus Workbook<\/h1>/);
@@ -100,7 +103,7 @@ assert.match(workbook, /href="\/workbook-day-1-sample\.pdf"[^>]*target="_blank"[
 assert.match(workbook, /href="https:\/\/payhip\.com\/buy\?link=ZPepF"[^>]*data-site-event="workbook_checkout_click"/);
 assert.ok(workbook.indexOf('Preview 5 pages free (PDF, new tab)') < workbook.indexOf('What you get'), 'Sample must be visible before detailed feature list');
 assert.deepEqual(files.filter(file => file.endsWith('.pdf')).map(file => path.basename(file)).sort(), ['pdf-guide.pdf', 'workbook-day-1-sample.pdf'], 'No paid workbook or private draft in public build');
-console.log('Passed: three distinct social cards, current fallback image, public sample destination, checkout and PDF allowlist.');
+console.log('Passed: four distinct social cards, current fallback image, public sample destination, checkout and PDF allowlist.');
 
 
 // Canonical green/gold identity: a fresh favicon URL prevents old purple cache,
@@ -108,7 +111,7 @@ console.log('Passed: three distinct social cards, current fallback image, public
 const mark=await readFile(path.join(root,'brand-mark.svg'),'utf8');
 assert.match(mark, /#E5C772/);assert.match(mark, /#245C59/);assert.match(mark, /#A9DFD5/);
 assert.equal(await readFile(path.join(root,'favicon.svg'),'utf8'),mark);
-for(const html of [homepage,guide,workbook]){
+for(const html of [homepage,guide,workbook,journey]){
   assert.match(html, /rel="icon"[^>]*href="\/brand-mark\.svg"/);
   assert.match(html, /<img[^>]*src="\/brand-mark\.svg"[^>]*alt=""/);
 }
@@ -126,3 +129,14 @@ assert.equal((homepage.match(/id="focus-session"/g)||[]).length,1);
 assert.match(homepage,/data-clear-journey/);
 assert.doesNotMatch(homepage,/Simulate 5 minutes/);
 console.log('Passed: preview icons, three-step explanation, full privacy notice and original hero type scale.');
+
+// Dedicated sharing route runs precisely the original timer component.
+assert.equal((journey.match(/id="focus-session"/g)||[]).length,1);
+assert.match(journey,/src="\/focus-session\.js"/);
+assert.match(journey,/href="\/#todoist-walkthrough"/);
+assert.match(journey,/href="\/#how-it-works"/);
+assert.match(journey,/href="\/workbook\/"[^>]*data-site-event="workbook_journey_click"/);
+assert.match(journey,/data-clear-journey/);
+assert.doesNotMatch(journey,/Simulate 5 minutes/);
+assert.ok(journey.includes('Your task, reflection and focus progress stay in this browser.'));
+console.log('Passed: dedicated Focus Journey uses the original timer and privacy protections.');

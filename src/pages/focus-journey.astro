@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Footer from '../components/Footer.astro';
+---
+<BaseLayout title="Free Focus Journey | Make five minutes count"
+  description="Choose one task. Build towards a 25-minute goal. Your progress stays in your browser."
+  canonical="/focus-journey/" socialImage="/og-focus-journey-v1.jpg"
+  socialImageAlt="Got five minutes? Make it your starting point. Example: your first five-minute milestone, 20%. Start your free Focus Journey.">
+  <header class="absolute inset-x-0 top-0 z-20 py-4">
+    <div class="container-shell flex flex-wrap items-center gap-x-6 gap-y-1">
+      <a class="focus-ring inline-flex min-h-11 items-center gap-2 text-lg font-extrabold tracking-tight text-white no-underline" href="/"><img class="block shrink-0" src="/brand-mark.svg" width="34" height="34" alt="" /><span>Procrastination Fix</span></a>
+      <nav aria-label="Main navigation" class="flex flex-wrap gap-x-4 text-sm font-semibold">
+        <a class="focus-ring text-white min-h-11 inline-flex items-center hover:underline" href="/">Home</a>
+        <a class="focus-ring text-white min-h-11 inline-flex items-center hover:underline" href="/7-day-procrastination-guide/">Free guide</a>
+        <a class="focus-ring text-white min-h-11 inline-flex items-center hover:underline" href="/workbook/">Workbook</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content"><Hero standalone /></main>
+  <Footer />
+</BaseLayout>

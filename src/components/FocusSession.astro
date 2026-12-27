@@ -1,10 +1,14 @@
+---
+interface Props { homePrefix?: string }
+const { homePrefix = "" } = Astro.props;
+---
 <section class="mx-auto w-full max-w-lg scroll-mt-20 rounded-3xl border border-white/20 bg-white/10 p-2 shadow-2xl sm:p-3 lg:mx-0" id="focus-session" aria-labelledby="focus-session-title" tabindex="-1">
   <div class="surface text-ink rounded-2xl p-4 sm:p-6">
     <header class="journey-heading"><div><p class="journey-eyebrow">Your focus journey</p><h2 class="text-2xl font-extrabold tracking-tight" id="focus-session-title">Work on one thing.</h2></div><div class="journey-count" data-journey-count hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0V3ZM7 5H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4M12 14v5m-5 2h10"/></svg><span data-goal-count>0 goals</span></div></header>
     <p class="text-muted mt-1 text-sm leading-6" data-journey-welcome>One goal. Five milestones. Your pace.</p>
 
     <noscript>
-      <p class="text-muted mt-4 text-sm">Use a five-minute timer on your device, or follow the <a class="focus-ring text-link underline" href="#how-it-works">three-step system</a>.</p>
+      <p class="text-muted mt-4 text-sm">Use a five-minute timer on your device, or follow the <a class="focus-ring text-link underline" href={homePrefix + "#how-it-works"}>three-step system</a>.</p>
     </noscript>
 
     <div class="journey-progress" data-journey-panel hidden>
@@ -84,7 +88,7 @@
         <button class="focus-link focus-ring" type="button" data-copy-step>Copy reflection</button>
       </div>
       <div class="surface-soft rounded-xl px-3 py-1">
-        <a class="focus-link focus-ring inline-flex items-center" href="#todoist-walkthrough">Plan your next three tasks</a>
+        <a class="focus-link focus-ring inline-flex items-center" href={homePrefix + "#todoist-walkthrough"}>Plan your next three tasks</a>
         <p class="text-muted pb-2 text-sm">See the Todoist walkthrough on this site.</p>
       </div>
     </form>

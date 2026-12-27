@@ -242,3 +242,16 @@ test('journey analytics allows only coarse milestone labels and no task data', a
   assert.deepEqual(await submit({...entry('focus_milestone','focus_5'),task:'private task'}),{status:400,writes:[]});
   assert.deepEqual(await submit(entry('focus_milestone','focus_5'),{headers:{DNT:'1'}}),{status:204,writes:[]});
 });
+
+test('dedicated focus journey route preserves anonymous WhatsApp source and core events', async () => {
+  const b=browser({path:'/focus-journey/?utm_source=whatsapp'});
+  b.listeners['focus-session-start']();
+  b.listeners['focus-milestone']({detail:5});
+  b.click('workbook_journey_click','focus_journey');
+  assert.deepEqual(b.events,[
+    entry('page_view','focus_journey','whatsapp'),entry('focus_start','hero','whatsapp'),
+    entry('focus_milestone','focus_5','whatsapp'),entry('workbook_journey_click','focus_journey','whatsapp')
+  ]);
+  for(const event of b.events) assert.equal((await submit(event)).status,204);
+  assert.deepEqual(browser({path:'/focus-journey/?utm_source=whatsapp',gpc:true}).events,[]);
+});
