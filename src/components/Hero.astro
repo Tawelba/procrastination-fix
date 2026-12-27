@@ -4,20 +4,22 @@ import FocusSession from './FocusSession.astro';
 
 <section class="hero-bg relative pb-10 pt-32 text-white lg:pb-18 lg:pt-28" id="top">
   <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_25%_45%,rgba(255,255,255,.13),transparent_33%),radial-gradient(circle_at_80%_75%,rgba(255,255,255,.08),transparent_30%)]"></div>
-  <div class="container-shell relative grid items-start gap-5 lg:grid-cols-[1.08fr_.92fr] lg:gap-14">
-    <div class="lg:pt-7">
-      <p class="journey-hero-eyebrow hidden text-sm font-extrabold uppercase tracking-widest lg:block">The focus journey</p>
+  <div class="container-shell journey-hero-layout relative grid items-start gap-5 lg:grid-cols-[1.08fr_.92fr] lg:gap-x-14 lg:gap-y-0">
+    <div class="journey-hero-copy lg:pt-7">
+      <p class="journey-hero-eyebrow text-sm font-extrabold uppercase tracking-widest"><span class="journey-eyebrow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>The focus journey</p>
       <h1 class="max-w-xl text-balance text-4xl font-black leading-[1.04] tracking-[-.055em] sm:text-5xl lg:text-7xl">Small steps.<br /><span class="text-link">Visible progress.</span></h1>
       <p class="mt-3 max-w-lg leading-6 text-white/85 lg:mt-5 lg:text-lg lg:leading-8">Start with five minutes. Build towards a 25-minute focus goal at your own pace. Every step counts, even if you come back tomorrow.</p>
-      <ol class="journey-hero-steps hidden max-w-md lg:grid">
+      </div>
+    <FocusSession />
+    <div class="journey-hero-explainer max-w-md">
+      <ol class="journey-hero-steps">
         <li><span class="journey-hero-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m7 13 3 3 7-7"/></svg></span><div><strong>Choose one clear task.</strong><p>Make the first action small enough to start.</p></div></li>
         <li><span class="journey-hero-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 5v8l3 2"/></svg></span><div><strong>Focus, five minutes at a time.</strong><p>Earn progress without all-or-nothing pressure.</p></div></li>
         <li><span class="journey-hero-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 3 7m-3 1v-7h7M12 7v5l3 2"/></svg></span><div><strong>Reflect and repeat.</strong><p>Build a routine that works for you.</p></div></li>
       </ol>
-      <a class="focus-ring text-link mt-4 hidden w-fit py-3 text-sm font-bold underline underline-offset-4 lg:inline-flex" href="#how-it-works">See the 3-step system</a>
+      <div class="journey-hero-privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.6 7 9 4-1.4 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><p>Your task, reflection and focus progress stay in this browser. No account required. Clearing browser data removes saved progress.</p></div>
+      <a class="focus-ring text-link mt-2 inline-flex w-fit py-3 text-sm font-bold underline underline-offset-4" href="#how-it-works">See the 3-step system</a>
     </div>
-    <FocusSession />
-    <a class="focus-ring w-fit py-3 text-sm font-bold text-white underline underline-offset-4 lg:hidden" href="#how-it-works">See the 3-step system</a>
   </div>
 </section>
 

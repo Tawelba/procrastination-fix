@@ -114,3 +114,15 @@ for(const html of [homepage,guide,workbook]){
 }
 for(const file of htmlFiles)assert.match(await readFile(file,'utf8'),/rel="icon"[^>]*href="\/brand-mark\.svg"/);
 console.log('Passed: consistent green/gold brand mark in headers and favicon on all pages.');
+
+
+// Preserve the approved hero visual cues without changing the established heading type scale.
+assert.match(homepage, /<h1 class="max-w-xl text-balance text-4xl font-black leading-\[1\.04\] tracking-\[-\.055em\] sm:text-5xl lg:text-7xl"/);
+assert.match(homepage, /class="journey-eyebrow-icon"><svg[^>]*aria-hidden="true"/);
+assert.match(homepage, /class="journey-hero-privacy"><svg[^>]*aria-hidden="true"/);
+assert.ok(homepage.includes('Your task, reflection and focus progress stay in this browser. No account required. Clearing browser data removes saved progress.'));
+for(const label of ['Choose one clear task.', 'Focus, five minutes at a time.', 'Reflect and repeat.']) assert.ok(homepage.includes(label));
+assert.equal((homepage.match(/id="focus-session"/g)||[]).length,1);
+assert.match(homepage,/data-clear-journey/);
+assert.doesNotMatch(homepage,/Simulate 5 minutes/);
+console.log('Passed: preview icons, three-step explanation, full privacy notice and original hero type scale.');
