@@ -103,16 +103,16 @@ header a[data-site-event="pdf_click"]:hover,
 header a[data-site-event="pdf_click"]:focus-visible,
 #todoist-cta a[data-site-event="pdf_click"]:focus-visible { outline-color: #fff; }
 
-#workbook a[data-site-event="workbook_checkout_click"] {
+#workbook a[data-site-event="workbook_checkout_click"][data-site-placement="workbook"] {
   background-color: #115e59;
   color: #fff;
   box-shadow: 0 10px 28px rgba(17, 94, 89, .22);
 }
-#workbook a[data-site-event="workbook_checkout_click"]:hover { background-color: #134e4a; }
-[data-theme="dark"] #workbook a[data-site-event="workbook_checkout_click"] {
+#workbook a[data-site-event="workbook_checkout_click"][data-site-placement="workbook"]:hover { background-color: #134e4a; }
+[data-theme="dark"] #workbook a[data-site-event="workbook_checkout_click"][data-site-placement="workbook"] {
   box-shadow: inset 0 0 0 1px #5eead4, 0 10px 28px rgba(17, 94, 89, .22);
 }
-#workbook a[data-site-event="workbook_checkout_click"]:focus-visible { outline-color: var(--ink); }
+#workbook a[data-site-event="workbook_checkout_click"][data-site-placement="workbook"]:focus-visible { outline-color: var(--ink); }
 #workbook a[data-site-event="workbook_sample_open"]:not(.action-button) { color: #115e59; }
 #workbook a[data-site-event="workbook_sample_open"]:focus-visible { outline-color: #115e59; }
 
@@ -255,10 +255,10 @@ html[data-palette="focus"] {
   }
   :is(#how-it-works, header, #todoist-cta) a[data-site-event="pdf_click"]:hover,
   #todoist-walkthrough a.action-button:hover { background: var(--surface-soft); }
-  #workbook a[data-site-event="workbook_checkout_click"] {
+  #workbook a[data-site-event="workbook_checkout_click"][data-site-placement="workbook"] {
     background: var(--primary); color: var(--primary-ink); box-shadow: none;
   }
-  #workbook a[data-site-event="workbook_checkout_click"]:hover { background: var(--primary-hover); box-shadow: none; }
+  #workbook a[data-site-event="workbook_checkout_click"][data-site-placement="workbook"]:hover { background: var(--primary-hover); box-shadow: none; }
   #how-it-works a[href="/7-day-procrastination-guide/"],
   #workbook a[data-site-event="workbook_sample_open"]:not(.action-button) { color: var(--link); }
   :is(.focus-ring, a.focus-ring):focus-visible,
@@ -326,3 +326,24 @@ html[data-palette="focus"] .hero-bg .journey-hero-eyebrow{display:flex;align-ite
 .journey-hero-steps p{color:var(--muted);font-size:.83rem;line-height:1.5}
 .journey-hero-icon{display:grid;place-items:center;width:2.7rem;height:2.7rem;flex:none;background:var(--surface-soft);border-radius:.7rem;color:var(--link)}
 .journey-hero-icon svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Secondary marketplace links use the established surface and focus tokens. */
+#workbook .workbook-marketplace {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--link);
+  font-weight: 650;
+  text-decoration: none;
+}
+#workbook .workbook-marketplace:hover {
+  background: var(--surface-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

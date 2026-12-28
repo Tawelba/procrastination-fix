@@ -255,3 +255,38 @@ test('dedicated focus journey route preserves anonymous WhatsApp source and core
   for(const event of b.events) assert.equal((await submit(event)).status,204);
   assert.deepEqual(browser({path:'/focus-journey/?utm_source=whatsapp',gpc:true}).events,[]);
 });
+
+
+test('international marketplace links preserve aggregate checkout analytics and label the destination', async () => {
+  const placements = ['workbook', 'workbook_whop', 'workbook_gumroad'];
+  for (const route of ['/', '/workbook/']) {
+    const b = browser({path:route+'?utm_source=tiktok'});
+    for (const placement of placements) b.click('workbook_checkout_click', placement);
+    assert.deepEqual(b.events.slice(1), placements.map(placement=>entry('workbook_checkout_click',placement,'tiktok')));
+    for (const event of b.events.slice(1)) {
+      assert.deepEqual(await submit(event), {status:204,writes:[{indexes:['workbook_checkout_click'],blobs:['workbook_checkout_click',event.placement,'tiktok']}]});
+      assert.deepEqual(await submit(event,{headers:{'Sec-GPC':'1'}}), {status:204,writes:[]});
+    }
+  }
+  for (const placement of placements.slice(1)) {
+    assert.deepEqual(await submit(entry('workbook_sample_open', placement)), {status:400,writes:[]});
+    const optedOut = browser({gpc:true});
+    optedOut.click('workbook_checkout_click',placement);
+    assert.deepEqual(optedOut.events,[]);
+  }
+  for (const file of ['index.html', 'workbook/index.html']) {
+    const html = await readFile(new URL('../dist/'+file,import.meta.url),'utf8');
+    for (const [url,placement,price] of [
+      ['https://whop.com/procrastination-fix-com/the-30-day-focus-workbook/','workbook_whop','$9.99'],
+      ['https://tawelbatech.gumroad.com/l/30-day-focus-workbook','workbook_gumroad','$9.99'],
+    ]) {
+      const anchors = [...html.matchAll(/<a\b[^>]*data-site-event="workbook_checkout_click"[^>]*>[\s\S]*?<\/a>/g)];
+      const link = anchors.find(([markup])=>markup.includes('href="'+url+'"'));
+      assert.ok(link, file+' is missing '+url);
+      assert.ok(link[0].includes('data-site-placement="'+placement+'"'));
+      assert.ok(link[0].includes(price));
+      assert.ok(link[0].includes('USD'));
+    }
+    assert.ok(html.indexOf('Buy on Payhip') < html.indexOf('Other international purchase options'));
+  }
+});

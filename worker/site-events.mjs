@@ -12,7 +12,7 @@ const placements = new Map([
   ['focus_journey_resume', new Set(['hero'])],
   ['workbook_journey_click', new Set(['focus_journey'])],
   ['workbook_sample_open', new Set(['workbook'])],
-  ['workbook_checkout_click', new Set(['workbook'])],
+  ['workbook_checkout_click', new Set(['workbook', 'workbook_whop', 'workbook_gumroad'])],
 ]);
 
 // Anonymous, per-Cloudflare-location budget. No IP address, visitor ID, or
