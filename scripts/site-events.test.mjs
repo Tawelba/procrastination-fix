@@ -290,3 +290,62 @@ test('international marketplace links preserve aggregate checkout analytics and 
     assert.ok(html.indexOf('Buy on Payhip') < html.indexOf('Other international purchase options'));
   }
 });
+
+test('public guide is delivered before a slow optional analytics budget settles', async () => {
+  const original = new Response('synthetic PDF content', {headers:{'Content-Type':'application/pdf','ETag':'"guide-fixture"'}});
+  let resolveBudget, calls = 0;
+  const blockedBudget = new Promise(resolve => { resolveBudget = resolve; });
+  const pending = [], writes = [];
+  const env = {
+    ASSETS:{fetch:async()=>original},
+    SITE_EVENT_RATE_LIMITER:{limit(){calls++;return blockedBudget}},
+    SITE_EVENTS:{writeDataPoint(point){writes.push(point)}},
+  };
+  let returned = false;
+  const download = worker.fetch(new Request(origin+'/pdf-guide.pdf'),env,{waitUntil(promise){pending.push(promise)}})
+    .then(response => {returned = true;return response});
+  try {
+    await new Promise(setImmediate);
+    assert.equal(returned,true,'the PDF response must not wait for the analytics budget');
+    assert.equal(calls,1);
+    assert.equal(pending.length,1);
+    assert.deepEqual(writes,[]);
+    const response = await download;
+    assert.equal(response,original,'the asset response, including headers and body, must not be replaced');
+    assert.equal(response.headers.get('ETag'),'"guide-fixture"');
+    assert.equal(await response.text(),'synthetic PDF content');
+  } finally {
+    resolveBudget({success:true});
+    await download;
+    await Promise.all(pending);
+  }
+  assert.deepEqual(writes,[{indexes:['pdf_served'],blobs:['pdf_served','guide','direct_or_unknown']}]);
+});
+
+test('delayed denied or failing analytics never interrupts an already delivered guide', async () => {
+  for (const outcome of ['denied','invalid','rejected','write-failure']) {
+    let resolveBudget, rejectBudget;
+    const budget = new Promise((resolve,reject)=>{resolveBudget=resolve;rejectBudget=reject});
+    const pending=[],writes=[];
+    const original = new Response('pdf');
+    const env={
+      ASSETS:{fetch:async()=>original},
+      SITE_EVENT_RATE_LIMITER:{limit:()=>budget},
+      SITE_EVENTS:{writeDataPoint(point){if(outcome==='write-failure')throw Error('synthetic failure');writes.push(point)}}
+    };
+    let returned=false;
+    const download=worker.fetch(new Request(origin+'/pdf-guide.pdf'),env,{waitUntil(promise){pending.push(promise)}})
+      .then(response=>{returned=true;return response});
+    try {
+      await new Promise(setImmediate);
+      assert.equal(returned,true,outcome+' must never block the asset');
+      assert.equal(pending.length,1);
+      assert.equal(await (await download).text(),'pdf');
+    } finally {
+      if(outcome==='rejected')rejectBudget(new Error('synthetic outage'));
+      else resolveBudget(outcome==='invalid'?{}:{success:outcome==='write-failure'});
+      await download;await Promise.all(pending);
+    }
+    assert.deepEqual(writes,[]);
+  }
+});

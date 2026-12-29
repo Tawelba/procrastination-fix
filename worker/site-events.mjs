@@ -80,14 +80,17 @@ async function readEvent(request) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname !== eventPath) {
       const response = await env.ASSETS.fetch(request);
       if (url.pathname === guidePath && request.method === 'GET' && response.status === 200 &&
           !request.headers.has('Range') && !respectsOptOut(request)) {
-        // Analytics is optional: never block a public PDF download when limited.
-        await record(env, url, 'pdf_served', 'guide', 'direct_or_unknown');
+        // The asset response must not depend on the optional analytics budget.
+        // Keep the bounded, anonymous recording alive after the response.
+        const telemetry = record(env, url, 'pdf_served', 'guide', 'direct_or_unknown');
+        if (ctx?.waitUntil) ctx.waitUntil(telemetry);
+        else await telemetry; // Non-Worker test harnesses without an execution context.
       }
       return response;
     }
