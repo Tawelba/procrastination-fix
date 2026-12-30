@@ -44,7 +44,7 @@ for (const file of htmlFiles) {
 }
 assert.match(await readFile(path.join(root, '404.html'), 'utf8'), /name="robots" content="noindex, follow"/);
 const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
-assert.equal((sitemap.match(/<loc>/g) || []).length, 7);
+assert.equal((sitemap.match(/<loc>/g) || []).length, 8);
 assert.ok(sitemap.includes('<loc>https://procrastination-fix.com/workbook/</loc>'));
 assert.ok(sitemap.includes('<loc>https://procrastination-fix.com/focus-journey/</loc>'));
 assert.ok(sitemap.includes('<loc>https://procrastination-fix.com/7-day-procrastination-guide/</loc>'));
@@ -143,7 +143,7 @@ console.log('Passed: dedicated Focus Journey uses the original timer and privacy
 
 // Discoverable, indexable first practical article and independent search metadata.
 const article = await readFile(path.join(root, 'start-when-overwhelmed', 'index.html'), 'utf8');
-assert.equal(htmlFiles.length, 8);
+assert.equal(htmlFiles.length, 9);
 assert.ok(sitemap.includes('<loc>https://procrastination-fix.com/start-when-overwhelmed/</loc>'));
 assert.match(article, /<link rel="canonical" href="https:\/\/procrastination-fix\.com\/start-when-overwhelmed\/"\s*\/?>/);
 assert.ok(article.includes('Worked example'));
@@ -167,3 +167,27 @@ assert.deepEqual([...guideCard.subarray(0, 2)], [255, 216]);
 assert.ok(guideCard.length < 500_000);
 assert.notDeepEqual(guideCard, await readFile(path.join(root, 'og-home-v3.jpg')));
 console.log('Passed: dedicated guide share card, accurate description and accessible image text.');
+
+const student = await readFile(path.join(root, 'stop-procrastinating-on-assignments', 'index.html'), 'utf8');
+assert.ok(sitemap.includes('<loc>https://procrastination-fix.com/stop-procrastinating-on-assignments/</loc>'));
+assert.ok(student.includes('rel="canonical" href="https://procrastination-fix.com/stop-procrastinating-on-assignments/"'));
+assert.ok(student.includes('name="robots" content="index, follow"'));
+for (const route of ['/focus-journey/', '/workbook/', '/7-day-procrastination-guide/', '/start-when-overwhelmed/']) assert.ok(student.includes('href="' + route + '"'));
+for (const parent of [homepage, guide, article]) assert.ok(parent.includes('href="/stop-procrastinating-on-assignments/"'));
+assert.ok(student.includes('href="https://doi.org/10.1016/j.paid.2010.01.029"'));
+for (const tag of ['property="og:image"', 'name="twitter:image"']) assert.ok(student.includes('<meta ' + tag + ' content="https://procrastination-fix.com/og-student-assignment-v1.jpg"'));
+assert.ok(student.includes('<meta property="og:image:width" content="1200"'));
+assert.ok(student.includes('<meta property="og:image:height" content="630"'));
+const studentCard = await readFile(path.join(root, 'og-student-assignment-v1.jpg'));
+assert.deepEqual([...studentCard.subarray(0, 2)], [255, 216]);
+assert.ok(studentCard.length < 500_000);
+assert.notDeepEqual(studentCard, guideCard);
+console.log('Passed: student article metadata, links, sources, sitemap and independent share card.');
+for (const icon of ['study-barrier-unclear.png','study-barrier-split.png','study-barrier-distraction.png']) {
+  assert.ok(student.includes('src="/' + icon + '"'));
+  const png=await readFile(path.join(root,icon));
+  assert.deepEqual([...png.subarray(0,8)], [137,80,78,71,13,10,26,10]);
+  assert.equal(png.readUInt32BE(16),224);
+  assert.equal(png.readUInt32BE(20),224);
+}
+console.log('Passed: all three approved Video 25 visual cues have accessible text equivalents.');

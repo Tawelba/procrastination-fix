@@ -357,3 +357,12 @@ test('article placement is fixed, anonymous and respects privacy signals', async
   assert.deepEqual(await submit(entry('page_view','article_private')), {status:400,writes:[]});
   assert.deepEqual(browser({path:'/start-when-overwhelmed/',gpc:true}).events,[]);
 });
+
+test('student guide uses a fixed anonymous page label without personal study data', async () => {
+  const b = browser({path:'/stop-procrastinating-on-assignments/?utm_source=google'});
+  assert.deepEqual(b.events, [entry('page_view','article_student','google')]);
+  assert.deepEqual(await submit(b.events[0]), {status:204,writes:[{indexes:['page_view'],blobs:['page_view','article_student','google']}]});
+  assert.deepEqual(await submit(entry('page_view','article_student_private')), {status:400,writes:[]});
+  assert.deepEqual(browser({path:'/stop-procrastinating-on-assignments/',gpc:true}).events, []);
+  assert.deepEqual(browser({path:'/stop-procrastinating-on-assignments/',dnt:'1'}).events, []);
+});

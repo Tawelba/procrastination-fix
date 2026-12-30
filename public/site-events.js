@@ -1,7 +1,7 @@
 (() => {
   if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
 
-  const pageNames = { '/': 'home', '/7-day-procrastination-guide/': 'guide', '/workbook/': 'workbook', '/focus-journey/': 'focus_journey', '/start-when-overwhelmed/': 'article_overwhelmed', '/privacy-policy/': 'privacy', '/terms/': 'terms' };
+  const pageNames = { '/': 'home', '/7-day-procrastination-guide/': 'guide', '/workbook/': 'workbook', '/focus-journey/': 'focus_journey', '/start-when-overwhelmed/': 'article_overwhelmed', '/stop-procrastinating-on-assignments/': 'article_student', '/privacy-policy/': 'privacy', '/terms/': 'terms' };
   const knownSources = ['youtube', 'tiktok', 'instagram', 'facebook', 'whatsapp', 'linkedin', 'google', 'newsletter', 'test'];
   const tagged = new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
   let source = 'direct_or_unknown';
