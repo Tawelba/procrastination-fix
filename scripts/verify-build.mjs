@@ -153,3 +153,17 @@ assert.ok(guide.includes('href="/start-when-overwhelmed/"'));
 assert.ok(homepage.includes('<title>Stop Procrastinating: Start with 5 Minutes | Procrastination Fix</title>'));
 assert.ok(workbook.includes('<title>30-Day Focus Workbook for Procrastination | Preview 5 Pages</title>'));
 assert.ok(journey.includes('Free 5-Minute Focus Timer'));
+
+assert.ok(article.includes('<meta property="og:title" content="How to Start When You Feel Overwhelmed"'));
+assert.ok(article.includes('<meta property="og:description" content="Choose one small action and give it five minutes. A practical example and free focus timer."'));
+for (const tag of ['property="og:image"', 'name="twitter:image"']) {
+  assert.ok(article.includes('<meta '+tag+' content="https://procrastination-fix.com/og-overwhelmed-v1.jpg"'));
+}
+assert.ok(article.includes('<meta property="og:image:width" content="1200"'));
+assert.ok(article.includes('<meta property="og:image:height" content="630"'));
+assert.ok(article.includes('<meta property="og:image:alt" content="Feeling overwhelmed?'));
+const guideCard = await readFile(path.join(root, 'og-overwhelmed-v1.jpg'));
+assert.deepEqual([...guideCard.subarray(0, 2)], [255, 216]);
+assert.ok(guideCard.length < 500_000);
+assert.notDeepEqual(guideCard, await readFile(path.join(root, 'og-home-v3.jpg')));
+console.log('Passed: dedicated guide share card, accurate description and accessible image text.');
