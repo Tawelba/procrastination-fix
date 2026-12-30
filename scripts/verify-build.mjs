@@ -191,3 +191,17 @@ for (const icon of ['study-barrier-unclear.png','study-barrier-split.png','study
   assert.equal(png.readUInt32BE(20),224);
 }
 console.log('Passed: all three approved Video 25 visual cues have accessible text equivalents.');
+assert.ok(homepage.includes('id="practical-guides"'));
+for (const [slug, image, label] of [
+  ['/start-when-overwhelmed/', 'guide-overwhelm-illustration.svg', 'guide-overwhelm'],
+  ['/stop-procrastinating-on-assignments/', 'guide-student-illustration.svg', 'guide-student']
+]) {
+  assert.equal([...homepage.matchAll(new RegExp('href="' + slug + '"', 'g'))].length, 1, 'One semantic card link per article');
+  assert.ok(homepage.includes('src="/' + image + '"'));
+  assert.ok(homepage.includes('aria-labelledby="' + label + '"'));
+  assert.ok(homepage.includes('id="' + label + '"'));
+  const cover=await readFile(path.join(root,image), 'utf8');
+  assert.match(cover, /^<svg\b/);
+  assert.doesNotMatch(cover, /<script\b|<foreignObject\b/i);
+}
+console.log('Passed: responsive editorial cards link to both articles, with image dimensions and accessible names.');

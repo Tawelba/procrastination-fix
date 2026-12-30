@@ -1,0 +1,57 @@
+---
+const guides = [
+  {
+    id: 'guide-overwhelm',
+    category: 'Everyday focus',
+    time: '3 min read',
+    title: 'How to start when you feel overwhelmed',
+    summary: 'Take one meaningful action when a task feels too big or unclear.',
+    href: '/start-when-overwhelmed/',
+    illustration: '/guide-overwhelm-illustration.svg',
+    icon: '/study-barrier-unclear.png',
+    action: 'Read the practical guide',
+  },
+  {
+    id: 'guide-student',
+    category: 'Student edition',
+    time: '2 min read',
+    title: 'How to stop procrastinating on an assignment',
+    summary: 'Turn a blank assignment into a clear five-minute study plan.',
+    href: '/stop-procrastinating-on-assignments/',
+    illustration: '/guide-student-illustration.svg',
+    icon: '/study-barrier-split.png',
+    action: 'Read the student guide',
+  },
+];
+---
+<section class="surface-soft py-12 sm:py-16" aria-labelledby="practical-guides">
+  <div class="container-shell">
+    <p class="text-sm font-extrabold tracking-widest text-link uppercase">Practical guides</p>
+    <h2 class="mt-2 scroll-mt-12 text-3xl font-black tracking-tight text-ink sm:text-4xl" id="practical-guides">Find your starting point.</h2>
+    <p class="mt-3 max-w-xl text-base leading-7 text-muted">Whatever you're putting off, choose the guide that fits your situation. Small actions you can try today.</p>
+    <div class="mt-7 grid gap-5 sm:grid-cols-2 sm:gap-6">
+      {guides.map((guide) => (
+        <article class="h-full" aria-labelledby={guide.id}>
+          <a class="group focus-ring surface border-ui flex h-full flex-col rounded-2xl border no-underline shadow-card hover:shadow-lg" href={guide.href} aria-labelledby={guide.id}>
+            <div class="relative overflow-hidden rounded-t-2xl">
+              <img src={guide.illustration} alt="" width="640" height="300" loading="lazy" decoding="async" class="block h-auto w-full" />
+              <img src={guide.icon} alt="" width="64" height="64" class="absolute bottom-3 right-4 h-14 w-14 sm:bottom-4 sm:right-5 sm:h-16 sm:w-16" loading="lazy" decoding="async" />
+            </div>
+            <div class="flex flex-1 flex-col p-5 sm:p-6">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                <span class="font-extrabold tracking-wide text-link uppercase">{guide.category}</span>
+                <span class="text-muted" aria-hidden="true">·</span><span class="text-muted">{guide.time}</span>
+              </div>
+              <h3 id={guide.id} class="mt-3 text-xl font-extrabold leading-snug tracking-tight text-ink group-hover:underline group-hover:underline-offset-4 sm:text-2xl">{guide.title}</h3>
+              <p class="mt-3 flex-1 text-base leading-7 text-muted">{guide.summary}</p>
+              <span class="border-ui mt-5 flex min-h-11 items-center justify-between gap-3 border-t pt-3 font-bold text-link">
+                <span>{guide.action}</span>
+                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
