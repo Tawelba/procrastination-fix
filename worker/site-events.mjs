@@ -2,7 +2,7 @@ const eventPath = '/api/site-event';
 const guidePath = '/pdf-guide.pdf';
 const sources = new Set(['direct_or_unknown', 'internal', 'other', 'youtube', 'tiktok', 'instagram', 'facebook', 'whatsapp', 'linkedin', 'google', 'newsletter', 'test']);
 const placements = new Map([
-  ['page_view', new Set(['home', 'guide', 'workbook', 'focus_journey', 'privacy', 'terms'])],
+  ['page_view', new Set(['home', 'guide', 'workbook', 'focus_journey', 'article_overwhelmed', 'privacy', 'terms'])],
   ['pdf_click', new Set(['header', 'bento', 'footer_cta', 'guide'])],
   ['todoist_click', new Set(['bento', 'walkthrough', 'footer_cta'])],
   ['focus_start', new Set(['hero'])],

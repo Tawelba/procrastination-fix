@@ -44,7 +44,7 @@ for (const file of htmlFiles) {
 }
 assert.match(await readFile(path.join(root, '404.html'), 'utf8'), /name="robots" content="noindex, follow"/);
 const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
-assert.equal((sitemap.match(/<loc>/g) || []).length, 6);
+assert.equal((sitemap.match(/<loc>/g) || []).length, 7);
 assert.ok(sitemap.includes('<loc>https://procrastination-fix.com/workbook/</loc>'));
 assert.ok(sitemap.includes('<loc>https://procrastination-fix.com/focus-journey/</loc>'));
 assert.ok(sitemap.includes('<loc>https://procrastination-fix.com/7-day-procrastination-guide/</loc>'));
@@ -140,3 +140,16 @@ assert.match(journey,/data-clear-journey/);
 assert.doesNotMatch(journey,/Simulate 5 minutes/);
 assert.ok(journey.includes('Your task, reflection and focus progress stay in this browser.'));
 console.log('Passed: dedicated Focus Journey uses the original timer and privacy protections.');
+
+// Discoverable, indexable first practical article and independent search metadata.
+const article = await readFile(path.join(root, 'start-when-overwhelmed', 'index.html'), 'utf8');
+assert.equal(htmlFiles.length, 8);
+assert.ok(sitemap.includes('<loc>https://procrastination-fix.com/start-when-overwhelmed/</loc>'));
+assert.match(article, /<link rel="canonical" href="https:\/\/procrastination-fix\.com\/start-when-overwhelmed\/"\s*\/?>/);
+assert.ok(article.includes('Worked example'));
+assert.ok(article.includes('href="/focus-journey/"'));
+assert.ok(homepage.includes('href="/start-when-overwhelmed/"'));
+assert.ok(guide.includes('href="/start-when-overwhelmed/"'));
+assert.ok(homepage.includes('<title>Stop Procrastinating: Start with 5 Minutes | Procrastination Fix</title>'));
+assert.ok(workbook.includes('<title>30-Day Focus Workbook for Procrastination | Preview 5 Pages</title>'));
+assert.ok(journey.includes('Free 5-Minute Focus Timer'));

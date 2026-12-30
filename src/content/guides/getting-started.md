@@ -11,7 +11,7 @@ When a task feels too big to start, aim for one small win. Pick something you ca
 **Try today**
 
 1. Write down one thing you want to accomplish.
-2. Commit to working on that one task for 25 minutes.
+2. Start with five minutes if 25 feels too demanding, or work for the standard 25-minute session. You can stop at the end of your chosen session.
 3. At the end, note what you managed to do. A rough start counts.
 
 ## Day 2: The 3-Task Rule
