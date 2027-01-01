@@ -366,3 +366,11 @@ test('student guide uses a fixed anonymous page label without personal study dat
   assert.deepEqual(browser({path:'/stop-procrastinating-on-assignments/',gpc:true}).events, []);
   assert.deepEqual(browser({path:'/stop-procrastinating-on-assignments/',dnt:'1'}).events, []);
 });
+test('work guide records only a fixed anonymous page label and respects privacy signals', async () => {
+  const b = browser({path:'/perfectionism-at-work/?utm_source=google'});
+  assert.deepEqual(b.events, [entry('page_view','article_work','google')]);
+  assert.deepEqual(await submit(b.events[0]), {status:204,writes:[{indexes:['page_view'],blobs:['page_view','article_work','google']}]});
+  assert.deepEqual(await submit(entry('page_view','article_work_private')), {status:400,writes:[]});
+  assert.deepEqual(browser({path:'/perfectionism-at-work/',gpc:true}).events, []);
+  assert.deepEqual(browser({path:'/perfectionism-at-work/',dnt:'1'}).events, []);
+});

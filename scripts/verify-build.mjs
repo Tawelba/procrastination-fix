@@ -44,7 +44,7 @@ for (const file of htmlFiles) {
 }
 assert.match(await readFile(path.join(root, '404.html'), 'utf8'), /name="robots" content="noindex, follow"/);
 const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
-assert.equal((sitemap.match(/<loc>/g) || []).length, 8);
+assert.equal((sitemap.match(/<loc>/g) || []).length, 9);
 assert.ok(sitemap.includes('<loc>https://procrastination-fix.com/workbook/</loc>'));
 assert.ok(sitemap.includes('<loc>https://procrastination-fix.com/focus-journey/</loc>'));
 assert.ok(sitemap.includes('<loc>https://procrastination-fix.com/7-day-procrastination-guide/</loc>'));
@@ -143,7 +143,7 @@ console.log('Passed: dedicated Focus Journey uses the original timer and privacy
 
 // Discoverable, indexable first practical article and independent search metadata.
 const article = await readFile(path.join(root, 'start-when-overwhelmed', 'index.html'), 'utf8');
-assert.equal(htmlFiles.length, 9);
+assert.equal(htmlFiles.length, 10);
 assert.ok(sitemap.includes('<loc>https://procrastination-fix.com/start-when-overwhelmed/</loc>'));
 assert.match(article, /<link rel="canonical" href="https:\/\/procrastination-fix\.com\/start-when-overwhelmed\/"\s*\/?>/);
 assert.ok(article.includes('Worked example'));
@@ -194,7 +194,8 @@ console.log('Passed: all three approved Video 25 visual cues have accessible tex
 assert.ok(homepage.includes('id="practical-guides"'));
 for (const [slug, image, label] of [
   ['/start-when-overwhelmed/', 'guide-overwhelm-illustration.svg', 'guide-overwhelm'],
-  ['/stop-procrastinating-on-assignments/', 'guide-student-illustration.svg', 'guide-student']
+  ['/stop-procrastinating-on-assignments/', 'guide-student-illustration.svg', 'guide-student'],
+  ['/perfectionism-at-work/', 'guide-work-illustration.svg', 'guide-work']
 ]) {
   assert.equal([...homepage.matchAll(new RegExp('href="' + slug + '"', 'g'))].length, 1, 'One semantic card link per article');
   assert.ok(homepage.includes('src="/' + image + '"'));
@@ -205,3 +206,20 @@ for (const [slug, image, label] of [
   assert.doesNotMatch(cover, /<script\b|<foreignObject\b/i);
 }
 console.log('Passed: responsive editorial cards link to both articles, with image dimensions and accessible names.');
+const work = await readFile(path.join(root, 'perfectionism-at-work', 'index.html'), 'utf8');
+assert.ok(sitemap.includes('<loc>https://procrastination-fix.com/perfectionism-at-work/</loc>'));
+assert.ok(work.includes('rel="canonical" href="https://procrastination-fix.com/perfectionism-at-work/"'));
+assert.ok(work.includes('name="robots" content="index, follow"'));
+for (const route of ['/focus-journey/', '/workbook/', '/7-day-procrastination-guide/']) assert.ok(work.includes('href="' + route + '"'));
+for (const parent of [homepage,guide,article]) assert.ok(parent.includes('href="/perfectionism-at-work/"'));
+assert.ok(work.includes('href="https://doi.org/10.1002/per.2098"'));
+for (const tag of ['property="og:image"', 'name="twitter:image"']) assert.ok(work.includes('<meta ' + tag + ' content="https://procrastination-fix.com/og-perfectionism-work-v1.jpg"'));
+const workCard = await readFile(path.join(root, 'og-perfectionism-work-v1.jpg'));
+assert.deepEqual([...workCard.subarray(0,2)], [255,216]);
+assert.ok(workCard.length < 500_000);
+assert.notDeepEqual(workCard, studentCard);
+console.log('Passed: work edition links, metadata, sitemap, sources, share card.');
+
+assert.ok(work.includes('href="https://doi.org/10.1111/joop.70050"'));
+assert.ok(work.includes('[Confirm figures]'));
+assert.ok(work.includes('required approvals before sharing'));

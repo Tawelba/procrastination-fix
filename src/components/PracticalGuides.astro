@@ -22,6 +22,17 @@ const guides = [
     icon: '/study-barrier-split.png',
     action: 'Read the student guide',
   },
+  {
+    id: 'guide-work',
+    category: 'Work edition',
+    time: '2 min read',
+    title: 'When perfectionism stops you starting at work',
+    summary: 'Separate your first draft from review and get moving on an important task.',
+    href: '/perfectionism-at-work/',
+    illustration: '/guide-work-illustration.svg',
+    icon: '/guide-work-icon.svg',
+    action: 'Read the work guide',
+  },
 ];
 ---
 <section class="surface-soft py-12 sm:py-16" aria-labelledby="practical-guides">
@@ -29,7 +40,7 @@ const guides = [
     <p class="text-sm font-extrabold tracking-widest text-link uppercase">Practical guides</p>
     <h2 class="mt-2 scroll-mt-12 text-3xl font-black tracking-tight text-ink sm:text-4xl" id="practical-guides">Find your starting point.</h2>
     <p class="mt-3 max-w-xl text-base leading-7 text-muted">Whatever you're putting off, choose the guide that fits your situation. Small actions you can try today.</p>
-    <div class="mt-7 grid gap-5 sm:grid-cols-2 sm:gap-6">
+    <div class="mt-7 grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
       {guides.map((guide) => (
         <article class="h-full" aria-labelledby={guide.id}>
           <a class="group focus-ring surface border-ui flex h-full flex-col rounded-2xl border no-underline shadow-card hover:shadow-lg" href={guide.href} aria-labelledby={guide.id}>

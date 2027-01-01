@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+
+const steps = [
+  { number: '01', title: 'Define what done looks like.', text: 'What must this task achieve? Clarify unclear requirements and list the essentials.', path: 'M5 6h14M5 12h9M5 18h5' },
+  { number: '02', title: 'Give yourself five minutes to draft.', text: 'Write your ideas. Mark anything uncertain for later. After five minutes, stop or choose to continue.', path: 'm4 17 4 3 12-12-4-4L4 16v1ZM14 6l4 4' },
+  { number: '03', title: 'Switch to review mode.', text: 'Set a review time before the deadline. Check accuracy, missing details and required approvals before sharing.', path: 'M5 4h10l4 4v12H5zM15 4v5h4M8 14l3 3 5-6' },
+];
+---
+<BaseLayout title="When Perfectionism Stops You Starting at Work | Procrastination Fix"
+  description="Struggling with perfectionism and procrastination at work? Draft for five minutes, then review. A practical proposal example and free focus timer."
+  canonical="/perfectionism-at-work/" socialTitle="Your first draft just needs to exist."
+  socialDescription="A practical two-minute guide to perfectionism at work. Define what's needed, draft for five minutes, then review."
+  socialImage="/og-perfectionism-work-v1.jpg"
+  socialImageAlt="Your first draft just needs to exist. Draft, then review. Procrastination Fix work edition.">
+  <header class="surface-soft py-4 text-ink">
+    <div class="container-shell">
+      <a class="focus-ring inline-flex min-h-11 items-center gap-2 text-lg font-extrabold tracking-tight text-ink no-underline" href="/"><img class="block shrink-0" src="/brand-mark.svg" width="34" height="34" alt="" /><span>Procrastination Fix</span></a>
+    </div>
+  </header>
+  <main id="main-content">
+    <div class="surface-soft border-b border-ui pb-8 pt-4 text-ink sm:pb-10 sm:pt-6">
+      <div class="container-shell"><div class="mx-auto max-w-4xl">
+        <nav aria-label="Breadcrumb" class="mb-4 text-sm"><a class="focus-ring text-link underline underline-offset-4" href="/#practical-guides">Practical guides</a> <span aria-hidden="true">/</span> Work edition</nav>
+        <p class="text-sm font-extrabold tracking-wide text-link uppercase">Work edition · 2-minute read</p>
+        <h1 class="mt-2 text-balance text-3xl leading-tight font-black tracking-tight sm:text-5xl">When perfectionism stops you starting at work</h1>
+        <p class="mt-3 text-lg leading-7 text-muted">You've rewritten the opening sentence five times. The deadline is getting closer, yet the rest of the document is still blank.</p>
+        <p class="mt-3 leading-7 text-muted">High standards can help you do good work. But fear of mistakes can fuel procrastination. You may be trying to create and perfect your work at the same time.</p>
+      </div></div>
+    </div>
+    <div class="container-shell py-7 sm:py-10">
+      <article class="mx-auto max-w-4xl" aria-label="Perfectionism at work">
+        <section aria-labelledby="switch-to-progress">
+          <h2 class="text-xl font-extrabold tracking-tight text-ink sm:text-2xl" id="switch-to-progress">Switch from perfect to progress</h2>
+          <ol class="mt-4 grid gap-3 sm:grid-cols-3">
+            {steps.map((step) => (
+              <li class="surface border-ui flex items-start gap-3 rounded-2xl border p-4 sm:flex-col">
+                <div class="surface-soft border-ui grid h-12 w-12 shrink-0 place-items-center rounded-xl border text-link" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={step.path}/></svg>
+                </div>
+                <div><span class="text-sm font-extrabold tracking-wide text-link">{step.number}</span><h3 class="mt-1 text-base font-extrabold text-ink">{step.title}</h3><p class="mt-1 text-base leading-6 text-muted">{step.text}</p></div>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <section class="surface-soft border-ui mt-6 rounded-2xl border p-5 sm:p-6" aria-labelledby="put-into-practice">
+          <h2 class="text-xl font-extrabold tracking-tight text-ink sm:text-2xl" id="put-into-practice">Put it into practice</h2>
+          <p class="mt-2 leading-7 text-muted">Preparing a client proposal? Instead of searching for the perfect opening, start with three rough notes:</p>
+          <ul class="mt-4 grid gap-3 sm:grid-cols-3">
+            <li class="surface border-ui rounded-xl border p-4"><span class="text-sm font-extrabold text-link">NEED</span><p class="mt-2 font-semibold text-ink">Stock records are scattered.</p></li>
+            <li class="surface border-ui rounded-xl border p-4"><span class="text-sm font-extrabold text-link">SOLUTION</span><p class="mt-2 font-semibold text-ink">Shared stock register and weekly stock check.</p></li>
+            <li class="surface border-ui rounded-xl border p-4"><span class="text-sm font-extrabold text-link">COST</span><p class="mt-2 font-semibold text-ink">[Confirm figures]</p></li>
+          </ul>
+          <p class="mt-4 leading-7 text-muted">You now have something to improve. Next action: confirm the cost at 2 p.m. and review the proposal before sending.</p>
+        </section>
+        <section class="surface border-ui mt-6 rounded-2xl border p-5 sm:p-6" aria-labelledby="begin-now">
+          <h2 class="text-balance text-xl font-extrabold tracking-tight text-ink sm:text-2xl" id="begin-now">Your first draft doesn't need to impress anyone. It just needs to exist.</h2>
+          <a class="action-button focus-ring mt-4" href="/focus-journey/">Start your five-minute Focus Journey</a>
+          <p class="mt-3 text-sm text-muted">Free timer · No account required</p><p class="mt-3 text-sm leading-6 text-muted">If unclear expectations or an unrealistic workload are the real barrier, clarify the scope with your manager or client.</p>
+          <p class="mt-3 leading-7 text-muted">Build this habit with the <a class="focus-ring text-link font-semibold underline underline-offset-4" href="/workbook/">free five-page workbook preview</a>. Continue with the <a class="focus-ring text-link font-semibold underline underline-offset-4" href="/7-day-procrastination-guide/">free seven-day guide</a>.</p>
+        </section>
+        <details class="surface-soft border-ui mt-6 rounded-xl border p-4 text-sm leading-6 text-muted">
+          <summary class="focus-ring cursor-pointer font-semibold text-ink">Research and further reading</summary>
+          <p class="mt-3">A <a class="text-link underline underline-offset-4" href="https://doi.org/10.1002/per.2098">2017 meta-analysis by Sirois and colleagues</a> found that concerns about mistakes were associated with procrastination, while striving for high standards was not necessarily associated with more delay.</p>
+          <p class="mt-3">A <a class="text-link underline underline-offset-4" href="https://doi.org/10.1111/joop.70050">2025 workplace meta-analysis</a> of 9,560 participants associated perfectionistic concerns with more hours worked, but not better performance. These findings are associations, not proof of cause. The <a class="text-link underline underline-offset-4" href="https://www.cci.health.wa.gov.au/~/media/CCI/Consumer-Modules/Put-Off-Procrastinating/Putting-Off-Procrastinating---05---Practical-Techniques-to-stop-Procrastination.pdf">Centre for Clinical Interventions</a> suggests using short timed starts, and <a class="text-link underline underline-offset-4" href="https://owl.purdue.edu/owl/general_writing/the_writing_process/proofreading/steps_for_revising.html">Purdue OWL</a> discusses separating revision from detailed editing. Our specific draft-and-review exercise is an adaptation, not a clinically tested treatment or a guaranteed cure. If procrastination regularly affects your wellbeing or work, consider seeking qualified support.</p>
+        </details>
+        <p class="mt-4 text-xs text-muted">Published by Tawelba Tech Hub · Procrastination Fix</p>
+      </article>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
